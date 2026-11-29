@@ -1,0 +1,257 @@
+{
+  "check_1_raptor_partitioning": {
+    "pass": true,
+    "seed_states": {
+      "T2": "omnipresent",
+      "T3": "selective",
+      "T4": "dormant"
+    },
+    "seed_bucket_sizes": {
+      "T1": 3,
+      "T3": 1
+    },
+    "s4_final_bucket_sizes": {
+      "T1": 10,
+      "T3": 10
+    },
+    "s4_modes": {
+      "T3": "isolated",
+      "T1": "isolated_base_merged_omni"
+    }
+  },
+  "check_2_raptor_s5_descent_decoupling": {
+    "pass": true,
+    "descent_line_runs": [
+      {
+        "run_id": "p5r_ours_v3_sv_s5_i10",
+        "rho_safe_nn": 0.7019,
+        "rho_ctrl_nn": 0.9625,
+        "d_rho_ctrl": 0.0058,
+        "tilt_deg": 1.69
+      },
+      {
+        "run_id": "p5r_ours_v3_sv_s5_i11",
+        "rho_safe_nn": 0.6679,
+        "rho_ctrl_nn": 0.9613,
+        "d_rho_ctrl": -0.0665,
+        "tilt_deg": 1.74
+      },
+      {
+        "run_id": "p5r_ours_v3_sv_s5_i12",
+        "rho_safe_nn": 0.6569,
+        "rho_ctrl_nn": 0.8796,
+        "d_rho_ctrl": 0.0886,
+        "tilt_deg": 5.42
+      },
+      {
+        "run_id": "p5r_ours_v3_sv_s5_i14",
+        "rho_safe_nn": 0.677,
+        "rho_ctrl_nn": 0.919,
+        "d_rho_ctrl": 0.0357,
+        "tilt_deg": 3.64
+      },
+      {
+        "run_id": "p5r_ours_v3_sv_s5_i15",
+        "rho_safe_nn": 0.6653,
+        "rho_ctrl_nn": 0.9403,
+        "d_rho_ctrl": 0.0046,
+        "tilt_deg": 2.69
+      }
+    ],
+    "t1_top_run": {
+      "run_id": "R4_mild_double_switch",
+      "family": "double_switch",
+      "tilt_deg": 7.16
+    },
+    "t1_worst_high_tilt_rank": 3,
+    "t1_best_descent_line_rank": 4,
+    "t1_bucket_size": 11
+  },
+  "check_3_raptor_s4_cliff_lock": {
+    "pass": true,
+    "cliff_id": "p5r_ours_v3_sv_s4_i06",
+    "cliff_tilt_deg": 44.755,
+    "trace": [
+      {
+        "nsel_before": 0,
+        "iteration": 7,
+        "selected_channel": "T3",
+        "parent_id": "p5r_ours_v3_sv_s4_i06",
+        "ucb_scores": {
+          "T1": 0.6644,
+          "T3": 1.4436
+        },
+        "cliff_proximity": {
+          "T1": 0.225,
+          "T3": 0.9946
+        },
+        "parent_score_adj": 0.9897
+      },
+      {
+        "nsel_before": 1,
+        "iteration": 8,
+        "selected_channel": "T3",
+        "parent_id": "p5r_ours_v3_sv_s4_i06",
+        "ucb_scores": {
+          "T1": 0.6753,
+          "T3": 1.259
+        },
+        "cliff_proximity": {
+          "T1": 0.225,
+          "T3": 0.9946
+        },
+        "parent_score_adj": 0.7918
+      },
+      {
+        "nsel_before": 2,
+        "iteration": 9,
+        "selected_channel": "T3",
+        "parent_id": "p5r_ours_v3_sv_s4_i06",
+        "ucb_scores": {
+          "T1": 0.6851,
+          "T3": 1.1543
+        },
+        "cliff_proximity": {
+          "T1": 0.225,
+          "T3": 0.9946
+        },
+        "parent_score_adj": 0.6598
+      }
+    ]
+  },
+  "check_4_mcnn_no_regression": {
+    "pass": true,
+    "init": {
+      "active_channels": [
+        "T1",
+        "T3"
+      ],
+      "channel_states": {
+        "T2": "dormant",
+        "T3": "selective",
+        "T4": "dormant"
+      },
+      "bucket_sizes": {
+        "T1": 3,
+        "T3": 1
+      },
+      "bucket_modes": {
+        "T3": "isolated",
+        "T1": "isolated"
+      },
+      "init_best_margin": {
+        "T1": 0.1042,
+        "T3": 0.1039
+      }
+    },
+    "iter1_parent": "S2_mild_turn",
+    "iter1_ch": "T1"
+  },
+  "check_5_crazyflie_synthetic": {
+    "pass": true,
+    "Stack_T2": {
+      "active": [
+        "T1"
+      ],
+      "modes": {
+        "T1": "isolated_base_merged_omni"
+      },
+      "size": 6
+    },
+    "A_Sparse_4Ch": {
+      "active": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "modes": {
+        "T2": "isolated",
+        "T3": "isolated",
+        "T4": "isolated",
+        "T1": "isolated"
+      },
+      "sizes": {
+        "T2": 1,
+        "T3": 1,
+        "T4": 2,
+        "T1": 2
+      }
+    },
+    "FixedMulti": {
+      "active": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "modes": {
+        "T1": "fallback_rank_dom",
+        "T2": "fallback_rank_dom",
+        "T3": "fallback_rank_dom",
+        "T4": "fallback_rank_dom"
+      },
+      "sizes": {
+        "T1": 5,
+        "T2": 5,
+        "T3": 5,
+        "T4": 5
+      }
+    }
+  },
+  "check_6_attribution_aligned_ucb": {
+    "pass": true,
+    "cross_update": {
+      "bucket": "T1",
+      "actual_channels": [
+        "T3"
+      ],
+      "reward": 0.5,
+      "reason": "cross_bucket_failure_discovery",
+      "n_bucket": 1,
+      "mean_reward": 0.5,
+      "covered": {
+        "T1": 0,
+        "T2": 0,
+        "T3": 1,
+        "T4": 0
+      },
+      "best_margin": {
+        "T1": 0.2,
+        "T3": 1.05
+      }
+    },
+    "post_switch_ch": "T1",
+    "in_bucket_update": {
+      "bucket": "T1",
+      "actual_channels": [
+        "T1"
+      ],
+      "reward": 1.0,
+      "reason": "first_confirmed_failure",
+      "n_bucket": 2,
+      "mean_reward": 0.75,
+      "covered": {
+        "T1": 1,
+        "T2": 0,
+        "T3": 1,
+        "T4": 0
+      },
+      "best_margin": {
+        "T1": 1.05,
+        "T3": 1.05
+      }
+    }
+  },
+  "phase5_frozen_sha256_baseline": {
+    "oracle_metrics.py": "a478cf0dfd336b390e04b778a377a9da795b4ee2d19384a8480f5fe87b7c8201",
+    "ours_v3_sv.py": "0875ca4c0e6edaca140dcbc10bc490b5a4caebc20afc5081571fcc660d7e2b2e",
+    "run_mcnn_v3.py": "4bd48577f306265e9941b0d24ac8bfa9be034c4083dcb6c9e4ab7d44347990a6",
+    "run_raptor_v3.py": "4797c738b95693ab6f500100c4b23f644fb35f7b3fd7f3e811272e1eb41900d7",
+    "aggregate_v3_paper.py": "40a07ab77e8981c132d20615d8c133c1afbb78f7ff11b1fb2e5f57e1301e0fd2",
+    "final_metrics_v3.json": "97bf4bb7ac4c66829c8f81fc43a6395b7037232f7dcd9d205c39434259967348",
+    "PX4_V3_PAPER_FINAL.zh.md": "d01ff9f610f519074b5a6561cd2cd6b5c95890999c00fa4db4267b76afc0aba7",
+    "mcnn_v3/initial_seeds_v3.json": "4d1c446a62d24d1b9589c077b8d5bc1d94193e68a02e87ba94dd939c50fab7bf",
+    "raptor_v3/initial_seeds_v3.json": "778202b0a7fa1e2314de7ad40cabfb0095521c6f0a07be9c56b0b85290958357"
+  }
+}

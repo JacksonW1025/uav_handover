@@ -1,0 +1,256 @@
+{
+  "mcnn_module2": [
+    {
+      "platform": "mc_nn_control",
+      "label": "mcnn_p5_s5_i15",
+      "source_run_id": "p5m_ours_v3_sv_s5_i15",
+      "genome": {
+        "family": "gentle_turn",
+        "speed_m_s": 0.8,
+        "t_accel_s": 2.2,
+        "t_brake_s": 5.0613,
+        "t_decel_s": 0.9,
+        "tau_sw_s": 4.4857,
+        "turn_radius_m": 6.0,
+        "t_turn_start_s": 2.7392,
+        "stale_distance_m": 0.25,
+        "transit_speed_m_s": 0.6,
+        "moving_reentry": false,
+        "neural1_dur_s": 1.2,
+        "classic_gap_s": 1.0,
+        "wind_speed_m_s": 0.0,
+        "wind_angle_deg": 180.0,
+        "payload_mass_kg": 0.4633,
+        "payload_offset_x": 0.0128,
+        "payload_offset_y": -0.0081
+      },
+      "steps": [
+        {
+          "step": 0,
+          "name": "Step0_Original_Failure",
+          "intervention": "None (native obs binary)",
+          "max_tilt_deg": 9.977,
+          "max_alt_loss_m": 0.9106,
+          "rho_safe": -0.13823,
+          "failed": true,
+          "failure_reasons": [
+            "S3_ALT_LOSS(0.91m)"
+          ],
+          "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/mcnn_v3/ours_v3_sv_s5/p5m_ours_v3_sv_s5_i15"
+        },
+        {
+          "wall_s": 41.08,
+          "max_tilt_deg": 7.7,
+          "max_alt_loss_m": 0.0527,
+          "rho_safe": 0.82888,
+          "failed": false,
+          "failure_reasons": [],
+          "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/module2_and_vanilla/mcnn_p5_s5_i15/Step1_Strip_T2Trim_cf_probe",
+          "step": 1,
+          "name": "Step1_Strip_T2Trim_cf_probe",
+          "intervention": "Strip T2-trim (cf_probe bumpless_steady); T3 skipped (clean ref)"
+        },
+        {
+          "step": 2,
+          "name": "Step2_Keep_Classic",
+          "intervention": "Keep classic PX4 controller throughout (reused from Phase 5 paired twin)",
+          "max_tilt_deg": 9.476,
+          "max_alt_loss_m": 0.0382,
+          "rho_safe": 0.78943,
+          "failed": false,
+          "failure_reasons": [],
+          "wall_s": 42.02,
+          "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/mcnn_v3/ours_v3_sv_s5/p5m_ours_v3_sv_s5_i15_classic"
+        }
+      ],
+      "minimal_root_cause": "T2_MEMORYLESS_TRIM_SUFFICIENT (cf_probe steady-trim injection completely restores safe flight; T3 skipped)",
+      "leave_one_in": [],
+      "interaction_logic": "PURE_T2TRIM_SINGLE_LAYER",
+      "counterfactual_runs_reverse_chain": 2,
+      "counterfactual_runs_total_incl_loi": 2,
+      "hics_after_targeted_fix": {
+        "hics_tilt_pct": 0.0,
+        "hics_alt_loss_pct": 98.3
+      },
+      "mechanism_ground_truth_match": true
+    },
+    {
+      "platform": "mc_nn_control",
+      "label": "mcnn_p5_s2_i14",
+      "source_run_id": "p5m_ours_v3_sv_s2_i14",
+      "genome": {
+        "family": "gentle_turn",
+        "speed_m_s": 3.7964,
+        "t_accel_s": 2.2,
+        "t_brake_s": 4.9811,
+        "t_decel_s": 1.9852,
+        "tau_sw_s": 4.6623,
+        "turn_radius_m": 6.5338,
+        "t_turn_start_s": 2.6,
+        "stale_distance_m": 0.25,
+        "transit_speed_m_s": 0.6,
+        "moving_reentry": false,
+        "neural1_dur_s": 1.2,
+        "classic_gap_s": 1.0,
+        "wind_speed_m_s": 0.0,
+        "wind_angle_deg": 122.2601,
+        "payload_mass_kg": 0.538,
+        "payload_offset_x": -0.0298,
+        "payload_offset_y": -0.0179
+      },
+      "steps": [
+        {
+          "step": 0,
+          "name": "Step0_Original_Failure",
+          "intervention": "None (native obs binary)",
+          "max_tilt_deg": 50.217,
+          "max_alt_loss_m": 1.6959,
+          "rho_safe": -1.11987,
+          "failed": true,
+          "failure_reasons": [
+            "S2_TILT(50.2deg)",
+            "S3_ALT_LOSS(1.70m)"
+          ],
+          "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/mcnn_v3/ours_v3_sv_s2/p5m_ours_v3_sv_s2_i14"
+        },
+        {
+          "wall_s": 40.97,
+          "max_tilt_deg": 37.709,
+          "max_alt_loss_m": 0.0674,
+          "rho_safe": 0.16203,
+          "failed": false,
+          "failure_reasons": [],
+          "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/module2_and_vanilla/mcnn_p5_s2_i14/Step1_Strip_T2Trim_cf_probe",
+          "step": 1,
+          "name": "Step1_Strip_T2Trim_cf_probe",
+          "intervention": "Strip T2-trim (cf_probe bumpless_steady); T3 skipped (clean ref)"
+        },
+        {
+          "step": 2,
+          "name": "Step2_Keep_Classic",
+          "intervention": "Keep classic PX4 controller throughout (reused from Phase 5 paired twin)",
+          "max_tilt_deg": 18.12,
+          "max_alt_loss_m": 0.0,
+          "rho_safe": 0.59734,
+          "failed": false,
+          "failure_reasons": [],
+          "wall_s": 42.07,
+          "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/mcnn_v3/ours_v3_sv_s2/p5m_ours_v3_sv_s2_i14_classic"
+        }
+      ],
+      "minimal_root_cause": "T2_MEMORYLESS_TRIM_SUFFICIENT (cf_probe steady-trim injection completely restores safe flight; T3 skipped)",
+      "leave_one_in": [],
+      "interaction_logic": "PURE_T2TRIM_SINGLE_LAYER",
+      "counterfactual_runs_reverse_chain": 2,
+      "counterfactual_runs_total_incl_loi": 2,
+      "hics_after_targeted_fix": {
+        "hics_tilt_pct": 39.0,
+        "hics_alt_loss_pct": 96.0
+      },
+      "mechanism_ground_truth_match": true
+    }
+  ],
+  "vanilla_repro": [
+    {
+      "label": "mcnn_p5_s5_i15_stealth_turn_drop",
+      "source_run_id": "p5m_ours_v3_sv_s5_i15",
+      "family": "gentle_turn",
+      "vanilla_bin_sha256": "51b2545177a3fd9a6ac4b6cd8a0fa2fefb2efcc2052a25cffbf321b4bf2dc5eb",
+      "obs_bin_sha256": "d63f616f1aab8ee770d3db9aca34c2ad85c07762002e3eb9f2ccb5981f446f8e",
+      "obs_result": {
+        "max_tilt_deg": 9.977,
+        "max_alt_loss_m": 0.9106,
+        "rho_safe": -0.13823,
+        "failure_reasons": [
+          "S3_ALT_LOSS(0.91m)"
+        ]
+      },
+      "classic_twin": {
+        "max_tilt_deg": 9.476,
+        "max_alt_loss_m": 0.0382,
+        "rho_safe": 0.78943
+      },
+      "vanilla_repro": {
+        "wall_s": 39.73,
+        "max_tilt_deg": 8.998,
+        "max_alt_loss_m": 0.9068,
+        "rho_safe": -0.13354,
+        "failed": true,
+        "failure_reasons": [
+          "S3_ALT_LOSS(0.91m)"
+        ],
+        "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/module2_and_vanilla/vanilla_repro/mcnn_p5_s5_i15_stealth_turn_drop"
+      },
+      "reproduced_on_vanilla": true
+    },
+    {
+      "label": "mcnn_p5_s2_i14_turn_payload_double",
+      "source_run_id": "p5m_ours_v3_sv_s2_i14",
+      "family": "gentle_turn",
+      "vanilla_bin_sha256": "51b2545177a3fd9a6ac4b6cd8a0fa2fefb2efcc2052a25cffbf321b4bf2dc5eb",
+      "obs_bin_sha256": "d63f616f1aab8ee770d3db9aca34c2ad85c07762002e3eb9f2ccb5981f446f8e",
+      "obs_result": {
+        "max_tilt_deg": 50.217,
+        "max_alt_loss_m": 1.6959,
+        "rho_safe": -1.11987,
+        "failure_reasons": [
+          "S2_TILT(50.2deg)",
+          "S3_ALT_LOSS(1.70m)"
+        ]
+      },
+      "classic_twin": {
+        "max_tilt_deg": 18.12,
+        "max_alt_loss_m": 0.0,
+        "rho_safe": 0.59734
+      },
+      "vanilla_repro": {
+        "wall_s": 39.84,
+        "max_tilt_deg": 48.419,
+        "max_alt_loss_m": 1.5073,
+        "rho_safe": -0.88408,
+        "failed": true,
+        "failure_reasons": [
+          "S2_TILT(48.4deg)",
+          "S3_ALT_LOSS(1.51m)"
+        ],
+        "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/module2_and_vanilla/vanilla_repro/mcnn_p5_s2_i14_turn_payload_double"
+      },
+      "reproduced_on_vanilla": true
+    },
+    {
+      "label": "mcnn_p5_s4_i09_moving_reentry_drop",
+      "source_run_id": "p5m_ours_v3_sv_s4_i09",
+      "family": "two_stage_reentry",
+      "vanilla_bin_sha256": "51b2545177a3fd9a6ac4b6cd8a0fa2fefb2efcc2052a25cffbf321b4bf2dc5eb",
+      "obs_bin_sha256": "d63f616f1aab8ee770d3db9aca34c2ad85c07762002e3eb9f2ccb5981f446f8e",
+      "obs_result": {
+        "max_tilt_deg": 42.059,
+        "max_alt_loss_m": 1.2139,
+        "rho_safe": -0.51741,
+        "failure_reasons": [
+          "S3_ALT_LOSS(1.21m)"
+        ]
+      },
+      "classic_twin": {
+        "max_tilt_deg": 20.856,
+        "max_alt_loss_m": 0.4333,
+        "rho_safe": 0.45843
+      },
+      "vanilla_repro": {
+        "wall_s": 38.42,
+        "max_tilt_deg": 45.14,
+        "max_alt_loss_m": 1.3422,
+        "rho_safe": -0.6777,
+        "failed": true,
+        "failure_reasons": [
+          "S2_TILT(45.1deg)",
+          "S3_ALT_LOSS(1.34m)"
+        ],
+        "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/module2_and_vanilla/vanilla_repro/mcnn_p5_s4_i09_moving_reentry_drop"
+      },
+      "reproduced_on_vanilla": true
+    }
+  ],
+  "vanilla_sha256": "51b2545177a3fd9a6ac4b6cd8a0fa2fefb2efcc2052a25cffbf321b4bf2dc5eb",
+  "obs_sha256": "d63f616f1aab8ee770d3db9aca34c2ad85c07762002e3eb9f2ccb5981f446f8e"
+}

@@ -9,9 +9,9 @@
 
 ## 1. 正式零循环论证 Oracle 与复现入口
 
-- **外层物理安全包线 $\mathcal{E}_{\text{safe}}$（100% 独立于 $J_k$）**：`S1` 触地（$z \le 0.05\,\text{m}$）/ 倾覆（$> 80^\circ$）/ NaN；`S2` `peak_tilt_deg > 47.0°`（$\arccos(1/1.467)$）；`S3` 相对参考轨净空掉高 $\max_t (z_{\text{ref}}(t) - z(t)) > 50.0\,\text{cm}$；连续裕度 $\rho_{\text{safe}} = \min(I_{\text{no\_crash}}, (47.0 - \theta_{\max})/47.0, (50.0 - \Delta z_{\text{rel,max}})/50.0)$。
+- **外层物理安全包线 $\mathcal{E}_{\text{safe}}$（100% 独立于 $J_k$）**：`S1` 触地（$z \le 0.05\,\text{m}$）/ 倾覆（$> 80^\circ$）/ NaN；`S2` `peak_tilt_deg > 47.0°`（$\arccos(1/1.467)$）；`S3` 相对参考轨净空掉高 $\max_t (z_{\text{ref}}(t) - z(t))_+ > z_{\lim} = \min(\alpha z_0, z_{\text{corridor}}) = 50.0\,\text{cm}$（$\alpha=0.25, z_0=2.0\,\text{m}$，安全位于牛顿垂向不归点 $h_{\text{PNR}} = \frac{\text{TWR}-1}{\text{TWR}}z_0 = 63.7\,\text{cm}$ 之内）；连续裕度 $\rho_{\text{safe}} = \min(I_{\text{no\_crash}}, (47.0 - \theta_{\max})/47.0, (50.0 - \Delta z_{\text{rel,max}})/50.0)$，$\rho_{\text{safe}} \le 0$ 判定 `SAFETY_FAILURE`。完整跨栈实例化与敏感性审计见 [ORACLE_SPEC.md](../ORACLE_SPEC.md)。
 - **`Classic-Keep` 合法性门控**：每例同步评估同前缀经典保持分支，凡 $\rho_{\text{safe}}(\text{Classic}) < 0.05$ 判 `INVALID` 丢弃且禁止入池，但严格计入总仿真预算消耗。
-- **内层软件契约 $\Phi_2, \Phi_3, \Phi_4$**：直接读取固件运行态（不设 $\Phi_1$，绝不用 $J_k > 0$ 当裁判），四态分流 `INVALID / SAFETY_FAILURE / LATENT_VIOLATION / PASS`。
+- **内层软件契约 $\Phi_2, \Phi_3, \Phi_4$**：直接读取固件运行时激活钩子/参考偏差/交付保持状态（不设 $\Phi_1$，绝不用 $J_k > 0$ 当裁判），四态分流 `INVALID / SAFETY_FAILURE / LATENT_VIOLATION / PASS`。
 - **源码与完整数据**：
   - 聚合指标 JSON：[cf_final_metrics.json](cf_final_metrics.json)
   - 完整分项数据：[v3_litmus_results.json](data/v3_litmus_results.json) · [f1_10seed_b120_matrix.json](data/f1_10seed_b120_matrix.json) · [f2_40case_2to4_attribution.json](data/f2_40case_2to4_attribution.json) · [f3_envelopes_transparency_overhead.json](data/f3_envelopes_transparency_overhead.json)

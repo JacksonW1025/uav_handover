@@ -3,7 +3,7 @@
 - **执行日期与环境**：`2026-11-30 CST`，NVIDIA Jetson AGX Thor（14-core ARM64, Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, Headless SITL）
 - **严格隔离目录**：`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase6_v3plus/`
 - **Stage 1 Go / No-Go 闸门裁决**：**`NO-GO`**（Stage 2 8-Seed 扩展：**未触发（Stage 1 停止）**）
-- **零漂移与隔离审计**：Phase 5 冻结脚本/产出校验 **`9/9` SHA-256 100% 未修改**；残留 SITL 进程 **`0`**。
+- **零漂移与隔离审计**：Phase 5 冻结脚本/产出校验 **`9/9` SHA-256 100% 未修改**；残留 SITL 进程 **`0`**；所有对比与消融均在完全冻结的正式 Oracle $\mathcal{O}(x)$（[ORACLE_SPEC.md](../ORACLE_SPEC.md)）下公平评判，升级 ② 的 $\rho_{\text{ctrl}} = \min(\rho_{S2}, \rho_{S3})$ 仅作为搜索启发式代理（search proxy），未修改任何正式失效判定。
 - **Phase 6 新增真实 PX4 SITL 飞行**：**320 次**（`mc_nn_control` 160 次 + `RAPTOR` 160 次，累计 Phase 1–6 达 **2183 次**，总核时 **27.08 小时**）。
 
 ---

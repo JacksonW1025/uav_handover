@@ -3,7 +3,7 @@
 - **执行日期与环境**：`2026-11-29 CST`，NVIDIA Jetson AGX Thor（14-core ARM64, Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, Headless SITL）
 - **严格隔离目录**：`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/`
 - **Phase 5 新增真实 PX4 SITL 飞行**：**1331 次**（累计 Phase 1–5 达 **1863 次**，总仿真核时 **23.19 小时**，Phase 5 执行错误 **0 次**）
-- **零漂移正式 Oracle**：外层物理安全包线 $\mathcal{E}_{\text{safe}}$（`S1` 崩溃/触地/保护中止、`S2` 倾角上限 `45°`、`S3` 相对规划参考轨净空掉高 `0.80 m / 1.00 m`，严格截断在计划 `AUTO_LAND` 之前），全例强制同前缀 `Classic-Keep` 门控（$\rho_{\text{safe}}(\text{Classic}) < 0.05 \implies \text{INVALID}$），内层软件契约仅限 $\Phi_2 / \Phi_3 / \Phi_4$（无 $\Phi_1$，绝不用 $J_k > 0$ 当裁判）。
+- **零漂移正式 Oracle**：外层物理安全包线 $\mathcal{E}_{\text{safe}}$（`S1` 连续离地裕度 $(h_{\min}-0.35)/(4.0-0.35)$ 与硬崩溃/退模/RAPTOR 原生固件安全围栏、`S2` 倾角上限 `45.0°`、`S3` 相对规划参考轨净空掉高 $z_{\lim} = \min(\alpha z_0, z_{\text{corridor}})$：MCNN `0.80 m` [$\alpha=0.20$] / RAPTOR `1.00 m` [$\alpha=0.25$]，严格截断在计划 `AUTO_LAND` 之前），全例强制同前缀 `Classic-Keep` 门控（$\rho_{\text{safe}}(\text{Classic}) < 0.05 \implies \text{INVALID}$），内层软件契约仅限 $\Phi_2 / \Phi_3 / \Phi_4$（无状态 MLP `mc_nn_control` 恒有 $\Delta u_2 \equiv 0, \Phi_2 \equiv \text{False}$；无 $\Phi_1$，绝不用 $J_k > 0$ 当裁判）。完整跨栈实例化表与 `T1-Trim` 分类法对齐见 [ORACLE_SPEC.md](../ORACLE_SPEC.md)。
 
 ---
 
@@ -92,6 +92,8 @@
 | 10 | `raptor` `raptor_s2_i02` | `50.7° / 7.7 cm` | 3 / 4 | `0.0% / 0.0%` | `T1_POLICY_MARGIN_RESIDUAL (persisted after T3+T2 strip; Keep-Classic safe)` |
 | 11 | `raptor` `raptor_p5_s2_i10` | `46.0° / 38.0 cm` | 3 / 4 | `95.2% / 89.0%` | `CONJUNCTIVE_T3_PLUS_T2_SYNERGY` |
 | 12 | `raptor` `raptor_p5_m_s1_i08` | `49.5° / 21.2 cm` | 3 / 4 | `98.7% / 84.6%` | `CONJUNCTIVE_T3_PLUS_T2_SYNERGY` |
+
+> *跨架构分类法口径说明（与 [ORACLE_SPEC.md](../ORACLE_SPEC.md) 及 `oracle_metrics.py` 1:1 对齐）：对于无状态前馈 MLP `mc_nn_control`，只读伸缩分解与 Module 1 正式 Oracle 中严格有 $\Delta u_2 \equiv 0, \Phi_2 \equiv \text{False}$，外载/风载悬停配平失配在控制量分解上落入 $\Delta u_1$ 并正式归类为 **`T1-Trim`（`T1_trim_env`）**；上表保留原始 JSON 日志中的反事实干预标签 `T2_MEMORYLESS_TRIM`，对应同一架构对偶根因的 `cf_probe` 切前稳态配平对齐修复（恢复 `96.0%–98.5%` 高度裕度）。*
 
 ---
 

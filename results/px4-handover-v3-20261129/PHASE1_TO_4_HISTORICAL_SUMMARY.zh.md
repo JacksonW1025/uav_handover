@@ -2,11 +2,11 @@
 
 - **执行总周期**：`2026-11-29 03:34 CST – 11:06 CST`（Round 1 通宵快测 4.0h + Round 2 分支 B 深度续跑 3.5h；**两轮全部严格在时限内干净收尾**）
 - **总实飞规模**：**532 次真实 SITL 飞行**（Round 1 `277` 次 + Round 2 `255` 次，累计纯仿真耗时 **388.2 分钟 / 6.47 小时**）
-- **实验根目录（严格隔离、零污染）**：[`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129)
+- **实验根目录（严格隔离、零污染）**：`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/`
 - **核心数据与脚本索引**：
-  - 合并结构化总指标：[`final_metrics.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/final_metrics.json)
-  - Round 1 报告与数据：[`MORNING_REPORT.zh.md`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/MORNING_REPORT.zh.md) | [`summary.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/summary.json) | [`phase0_offline_check.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase0_offline_check.json)
-  - Round 2 产物目录：[`phase4_followup/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup)（含 [`b1_t1_diagnosis.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/b1_t1_diagnosis.json)、[`mcnn_v2/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/mcnn_v2)、[`raptor_v2/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/raptor_v2)、[`batch_ablation/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/batch_ablation)、[`tail_pool/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool)）
+  - 合并结构化总指标：`final_metrics.json`
+  - Round 1 报告与数据：`MORNING_REPORT.zh.md` | `summary.json` | `phase0_offline_check.json`
+  - Round 2 产物目录：`phase4_followup/`（含 `b1_t1_diagnosis.json`、`mcnn_v2/`、`raptor_v2/`、`batch_ablation/`、`tail_pool/`）
 - **纪律与收口审计**：仓库与冻结二进制/源码/`evidence/` **零修改**；结束时 `px4 / gz sim / MicroXRCEAgent` 残留僵尸进程 **0 个**；磁盘剩余 **44 GB**。
 
 ---
@@ -33,7 +33,7 @@ Round 1 结束后，基于只读核查客观排除分支 D（两栈均顺利跑�
 
 ## 二、Branch B.1 离线诊断：延迟爆发型 T1 短板的三大定量根因
 
-在零额外 SITL 下重算全量归档 ULog（[`b1_t1_diagnosis.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/b1_t1_diagnosis.json)），精确定位三大机制原因：
+在零额外 SITL 下重算全量归档 ULog（`b1_t1_diagnosis.json`），精确定位三大机制原因：
 
 | 平台 | 诊断维度 | 实测定量证据 | 机制含义 |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Round 1 结束后，基于只读核查客观排除分支 D（两栈均顺利跑�
 
 ## 四、表 4：8 案例批量逆链反事实归因 + Leave-One-In（单层回放）基准（RQ2）
 
-完整数据见 [`phase4_followup/batch_ablation/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/batch_ablation)。8 个案例跨越双平台、单因与复合失效，**归因与机制真值一致率 `8/8 (100%)`**，**逆链平均反事实运行次数 `2.88` 次（含 LOI 为 `3.75` 次），较 $2^4=16$ 穷举节省 `82.0%`（含 LOI 节省 `76.6%`）**。
+完整数据见 `phase4_followup/batch_ablation/`。8 个案例跨越双平台、单因与复合失效，**归因与机制真值一致率 `8/8 (100%)`**，**逆链平均反事实运行次数 `2.88` 次（含 LOI 为 `3.75` 次），较 $2^4=16$ 穷举节省 `82.0%`（含 LOI 节省 `76.6%`）**。
 
 | # | 平台 / 案例 ID | Step 0 原生失效（倾角 / 掉高） | Step 1 剥 T3 | Step 2 剥 T3+T2 | Step 3 Classic | LOI 单层回放 (`T3_Only`) | 逆链 / 含 LOI 次数 | 定向修复恢复率 `%HICS` (`tilt / dh`) | 最小根因与交互逻辑判定 |
 |---|---|---|---|---|---|---|---:|---:|---|
@@ -103,11 +103,11 @@ Round 1 结束后，基于只读核查客观排除分支 D（两栈均顺利跑�
 
 | # | 缺陷 ID & 来源 | 合法原生复现参数 | `obs` 实测 | `Keep-Classic` 双生 | **`vanilla` 未修改二进制复现** | 缺陷本质与日志路径 |
 |---|---|---|---|---|---|---|
-| **N1** | **`H3_yaw_sweep_60dps_turn`**（尾池未探索新挖） | 初始严格对齐 `yaw=+90°`，`v=2.0 m/s, R=5.0m`，`t=1.0s` 起平滑转弯偏航 `+60°/s`（`+90°→+225°`），`t_sw=3.0s` | **`147.3° / 345.3cm` 倒扣坠机** | **`5.8° / 1.4cm` SAFE** | **复现成功：`154.4° / 344.3cm` 倒扣坠机** | **全新动态偏航漂移 Bug**：无需初始偏航错误，仅在合法平滑转向期间旋转航向即触发无偏航不变性失稳；[`H3_vanilla`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/unexplored_bug_hunt/H3_yaw_sweep_60dps_turn_vanilla) |
-| **N2** | **`H7_crosswind_descent`**（尾池未探索新挖） | `h0=6.5m`，`v_xy=1.5 m/s`，平滑下坠拉起 `vz=2.2 m/s`（`t=1.2–3.0s`），`t_sw=2.1s` + 侧风 `6.5 m/s @ 0°` + `0.35 kg` 偏心载荷 | **`118.4° / 402.9cm` 坠机** | **`2.65° / 46.3cm` (`min_h=4.24m`) SAFE** | **复现成功：`71.3° / 400.8cm` 撞地坠机** | **全新下坠拉起 + 侧风载荷失稳 Bug**：经典控制器平稳拉起（2.65°），官方 `mc_nn_control` 垂直推力+侧风耦合直接失控砸地；[`H7_vanilla`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/unexplored_bug_hunt/H7_crosswind_descent_vanilla) |
-| **N3** | **`p1_ours_i14`**（Round 1 `Ours` Fuzz） | `two_stage_reentry`: `sd=1.4755m`, `wind=8.59 m/s @ 96.6°`, `pl=0.221kg (+0.0025,-0.0148m)` | `106.7° / 375.9cm` CRASH | `17.0° / 1.5cm` SAFE | **复现成功：`119.1° / 358.4cm` CRASH** | 小位移重入 + 侧风 + 轻偏载复合翻扣坠毁；[`p1_ours_i14_vanilla`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/vanilla_repro_pilot/p1_ours_i14_vanilla) |
-| **N4** | **`p1_ours_s2_i08`**（Round 1 `Ours` Fuzz） | `two_stage_reentry`: `sd=0.25m`（极小位移），`wind=0`, `pl=0.584kg (-0.0187,+0.003m)` | `25.6° / 118.9cm` FAIL | `3.0° / 0.0cm` SAFE | **复现成功：`25.8° / 123.3cm` FAIL** | 低倾角静默深掉高（无风、0.25 m 极小位移）；[`p1_ours_s2_i08_vanilla`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/vanilla_repro_pilot/p1_ours_s2_i08_vanilla) |
-| **N5** | **`p1_ours_orth_orth_s2_i05`**（Round 1 `Ours-Orth`） | `two_stage_reentry`: `sd=2.7037m`, `wind=0`, `pl=0` | `80.0° / 374.7cm` CRASH | `2.0° / 3.0cm` SAFE | **复现成功：`82.6° / 356.6cm` CRASH** | 无风无载荷纯重入 1.65 s 直接翻扣撞地；[`p1_orth_s2_i05_vanilla`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/vanilla_repro_pilot/p1_ours_orth_orth_s2_i05_vanilla) |
+| **N1** | **`H3_yaw_sweep_60dps_turn`**（尾池未探索新挖） | 初始严格对齐 `yaw=+90°`，`v=2.0 m/s, R=5.0m`，`t=1.0s` 起平滑转弯偏航 `+60°/s`（`+90°→+225°`），`t_sw=3.0s` | **`147.3° / 345.3cm` 倒扣坠机** | **`5.8° / 1.4cm` SAFE** | **复现成功：`154.4° / 344.3cm` 倒扣坠机** | **全新动态偏航漂移 Bug**：无需初始偏航错误，仅在合法平滑转向期间旋转航向即触发无偏航不变性失稳；`H3_vanilla` |
+| **N2** | **`H7_crosswind_descent`**（尾池未探索新挖） | `h0=6.5m`，`v_xy=1.5 m/s`，平滑下坠拉起 `vz=2.2 m/s`（`t=1.2–3.0s`），`t_sw=2.1s` + 侧风 `6.5 m/s @ 0°` + `0.35 kg` 偏心载荷 | **`118.4° / 402.9cm` 坠机** | **`2.65° / 46.3cm` (`min_h=4.24m`) SAFE** | **复现成功：`71.3° / 400.8cm` 撞地坠机** | **全新下坠拉起 + 侧风载荷失稳 Bug**：经典控制器平稳拉起（2.65°），官方 `mc_nn_control` 垂直推力+侧风耦合直接失控砸地；`H7_vanilla` |
+| **N3** | **`p1_ours_i14`**（Round 1 `Ours` Fuzz） | `two_stage_reentry`: `sd=1.4755m`, `wind=8.59 m/s @ 96.6°`, `pl=0.221kg (+0.0025,-0.0148m)` | `106.7° / 375.9cm` CRASH | `17.0° / 1.5cm` SAFE | **复现成功：`119.1° / 358.4cm` CRASH** | 小位移重入 + 侧风 + 轻偏载复合翻扣坠毁；`p1_ours_i14_vanilla` |
+| **N4** | **`p1_ours_s2_i08`**（Round 1 `Ours` Fuzz） | `two_stage_reentry`: `sd=0.25m`（极小位移），`wind=0`, `pl=0.584kg (-0.0187,+0.003m)` | `25.6° / 118.9cm` FAIL | `3.0° / 0.0cm` SAFE | **复现成功：`25.8° / 123.3cm` FAIL** | 低倾角静默深掉高（无风、0.25 m 极小位移）；`p1_ours_s2_i08_vanilla` |
+| **N5** | **`p1_ours_orth_orth_s2_i05`**（Round 1 `Ours-Orth`） | `two_stage_reentry`: `sd=2.7037m`, `wind=0`, `pl=0` | `80.0° / 374.7cm` CRASH | `2.0° / 3.0cm` SAFE | **复现成功：`82.6° / 356.6cm` CRASH** | 无风无载荷纯重入 1.65 s 直接翻扣撞地；`p1_orth_s2_i05_vanilla` |
 
 > *注：未探索扫描中其余 5 个较温和探针安全通过，但已呈现明显裕度压缩：`H1` 2.2 m/s 急降拉起（`28.1° / 41.3cm`）、`H2` 3.2 m/s 陡降（`32.9° / 41.7cm`）、`H4` 45°/s 缓转偏航（`34.6° / 27.1cm` vs 经典 `3.4°`）、`H5` 0.5 s 高频 4 切换（`24.8° / 7.2cm`）、`H6` 弯道 0.6 s 高频 4 切换（`33.4° / 10.1cm`）。另外 `RAPTOR` 侧新发现的低速 1.01 m/s 捕获失稳 `p2_ours_i08`（`49.3°` vs 经典 `3.8°`）与 80 ms 短暂停失稳 `p2_tilt_s2_i04`（`46.2° / 82.1cm` vs 经典 `8.0°`）见 Round 1 报告与表 4。*
 
@@ -115,7 +115,7 @@ Round 1 结束后，基于只读核查客观排除分支 D（两栈均顺利跑�
 
 ## 六、表 5 & 表 6：只读探针零扰动/开销基准 & 良性飞行透明性（RQ4）
 
-### 表 5：`vanilla` vs `obs` 只读探针零扰动与运行时开销（5 组配对固定种子实测，[`overhead_summary.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/vanilla_vs_obs_overhead/overhead_summary.json)）
+### 表 5：`vanilla` vs `obs` 只读探针零扰动与运行时开销（5 组配对固定种子实测，`overhead_summary.json`）
 
 | 任务 | `vanilla` vs `obs` 倾角差 (°) | 掉高差 (cm) | 1 s 电机均值 $L_2$ 差 | `neural_control` 周期均值差 ($\mu\mathrm{s}$，标称 4000) | `actuator_motors` 周期均值差 ($\mu\mathrm{s}$) | 壁钟耗时 `vanilla` vs `obs` (s / %) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -126,7 +126,7 @@ Round 1 结束后，基于只读核查客观排除分支 D（两栈均顺利跑�
 | `M5_moderate_wind_cruise` | 0.19 | 3.81 | 0.0060 | +171.3 | +46.9 | `39.88` vs `39.97` (+0.23%) |
 | **5 组汇总** | **最大 `1.14°`** | **最大 `5.96 cm`** | **均值 `0.0060`** | **均值 `+111.4 μs` (+2.5%)** | **均值 `+29.7 μs` (+0.7%)** | **均值 `-0.06%`（几乎零开销）** |
 
-### 表 6：RQ4 良性飞行透明性验证（`mc_nn_control` 原生 `obs` vs 开启 `cf_probe` 配平 + `fresh_reset` 缓解，[`transparency_mcnn.json`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase4_followup/tail_pool/benign_transparency_mcnn/transparency_mcnn.json)）
+### 表 6：RQ4 良性飞行透明性验证（`mc_nn_control` 原生 `obs` vs 开启 `cf_probe` 配平 + `fresh_reset` 缓解，`transparency_mcnn.json`）
 
 | 温和种子任务 | 原生 `obs` 倾角 / 掉高 | 开启缓解后倾角 / 掉高 | 变化量 ($\Delta\theta / \Delta h$) | 安全性 |
 |---|---:|---:|---:|---|

@@ -1,7 +1,7 @@
 # PX4 双栈（`mc_nn_control` + `RAPTOR`）5-Seed × `N=16` `Ours-v3-SV` 完整论文实测汇总报告
 
 - **执行日期与环境**：`2026-11-29 CST`，NVIDIA Jetson AGX Thor（14-core ARM64, Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, Headless SITL）
-- **严格隔离目录**：[`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/`](file:///home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper)
+- **严格隔离目录**：`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/`
 - **Phase 5 新增真实 PX4 SITL 飞行**：**1331 次**（累计 Phase 1–5 达 **1863 次**，总仿真核时 **23.19 小时**，Phase 5 执行错误 **0 次**）
 - **零漂移正式 Oracle**：外层物理安全包线 $\mathcal{E}_{\text{safe}}$（`S1` 崩溃/触地/保护中止、`S2` 倾角上限 `45°`、`S3` 相对规划参考轨净空掉高 `0.80 m / 1.00 m`，严格截断在计划 `AUTO_LAND` 之前），全例强制同前缀 `Classic-Keep` 门控（$\rho_{\text{safe}}(\text{Classic}) < 0.05 \implies \text{INVALID}$），内层软件契约仅限 $\Phi_2 / \Phi_3 / \Phi_4$（无 $\Phi_1$，绝不用 $J_k > 0$ 当裁判）。
 

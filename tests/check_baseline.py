@@ -7,9 +7,9 @@ import re
 import tarfile
 ROOT = Path(__file__).resolve().parents[1]
 for p in ROOT.rglob('*.py'):
-    if '.git' not in p.parts:
+    if '.git' not in p.parts and '.deps' not in p.parts:
         ast.parse(p.read_text(), filename=str(p))
-for p in [ROOT/'environment.lock', *ROOT.glob('config/*.json')]:
+for p in [ROOT/'environment.lock', *ROOT.glob('config/*.json'), *ROOT.glob('results/**/*.json')]:
     json.loads(p.read_text())
 for p in ROOT.glob('patches/*.tar.gz'):
     with tarfile.open(p) as archive:

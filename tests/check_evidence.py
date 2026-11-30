@@ -187,6 +187,8 @@ def check_crazyflie():
 
 def check_docs():
     for document in ROOT.rglob("*.md"):
+        if ".git" in document.parts or ".deps" in document.parts:
+            continue
         for target in re.findall(r"\]\(([^)]+)\)", document.read_text()):
             path = target.split("#", 1)[0]
             if path and "://" not in path:

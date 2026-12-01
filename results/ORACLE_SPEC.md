@@ -1,6 +1,6 @@
 # HandoverProbe Canonical Test Oracle Specification (Cross-Stack Aligned)
 
-> **Purpose**: Single source of truth aligning the formal Test Oracle and failure taxonomy across all three native flight-control stacks (**Crazyflie 2.1 `rl-tools` GRU**, **PX4 `mc_nn_control` MLP**, **PX4 `RAPTOR` GRU**), implementation code ([cf_fuzz_worker.cpp](crazyflie-handover-v3-20261130/scripts/cf_fuzz_worker.cpp), [oracle_metrics.py](px4-handover-v3-20261129/scripts/oracle_metrics.py)), and the ISSTA 2027 Research Paper (`flight-control-atlas` / `papers/issta2027/main.tex`).
+> **Purpose**: Single source of truth aligning the formal Test Oracle and failure taxonomy across all three native flight-control stacks (**Crazyflie 2.1 `rl-tools` GRU**, **PX4 `mc_nn_control` MLP**, **PX4 `RAPTOR` GRU**), implementation code ([cf_fuzz_worker.cpp](crazyflie-handover-v3-20261130/scripts/cf_fuzz_worker.cpp), [oracle_metrics.py](px4-handover-v3-20261129/scripts/oracle_metrics.py)), and the WF2027 Research Paper (`flight-control-atlas` / `papers/wf2027/main.tex`).
 >
 > **Zero-Rerun Guarantee**: Every number below matches the frozen Phase 5/6 and Crazyflie v3 execution code verbatim; no experimental scripts or result JSONs are altered.
 

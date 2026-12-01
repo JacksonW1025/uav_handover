@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 5 (ISSTA 2027 Method Paper): Unified 5-Seed x N=16 Fuzzing Campaign on PX4 RAPTOR.
+Phase 5 (WF2027 Method Paper): Unified 5-Seed x N=16 Fuzzing Campaign on PX4 RAPTOR.
 Must be invoked inside `source /home/car/uav_handover/tools/lab-env.sh raptor`.
 
 Supports multi-worker parallel execution with strict per-worker isolation:

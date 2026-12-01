@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ours-v3 Litmus Benchmark (Fast, Zero-Circularity Go/No-Go Test for ISSTA 2027 Method Paper):
+Ours-v3 Litmus Benchmark (Fast, Zero-Circularity Go/No-Go Test for WF2027 Method Paper):
 Tests our principled Method upgrade (Orthogonal J_k Niche Partitioning + Twin-Margin H_phys
 Exploitation + Progress-Gated UCB Bandit Scheduling + optional Online Closed-Loop Module 2)
 against ALL strong baselines across 4 complementary testbeds:

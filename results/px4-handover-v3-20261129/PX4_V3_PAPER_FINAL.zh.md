@@ -1,6 +1,6 @@
 # PX4 双栈（`mc_nn_control` + `RAPTOR`）5-Seed × `N=16` `HandoverProbe` 完整论文实测汇总报告
 
-> **命名与可复现说明**：本报告统一采用 ISSTA 2027 论文正式方法名（主方法 `HandoverProbe`；去分桶消融 `HP-Flat`），与冻结 JSON 键名的 1:1 映射见 [results/README.md](../README.md)。
+> **命名与可复现说明**：本报告统一采用 WF2027 论文正式方法名（主方法 `HandoverProbe`；去分桶消融 `HP-Flat`），与冻结 JSON 键名的 1:1 映射见 [results/README.md](../README.md)。
 
 - **执行日期与环境**：`2026-11-29 CST`，NVIDIA Jetson AGX Thor（14-core ARM64, Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, Headless SITL）
 - **严格隔离目录**：`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase5_v3_paper/`
@@ -9,9 +9,9 @@
 
 ---
 
-## 一、总裁决与诚实科学评估（ISSTA 2027 Method Paper 站位）
+## 一、总裁决与诚实科学评估（WF2027 Method Paper 站位）
 
-> **诚实结论**：结合本地 Mac Crazyflie 2.1（80,000+ 仿真）与 Thor 上 PX4 双栈 5-Seed × `N=16` 全量实测：**方法整体已站稳 ISSTA 2027 Main Technical Track（Method Paper），但论文叙事必须如实区分“多类隔离型栈”与“固定高底噪/小预算栈”的清晰边界，不可声称 `HandoverProbe` 在 `RAPTOR N=16` 上原始失效数领先 `Margin-Guided`。**
+> **诚实结论**：结合本地 Mac Crazyflie 2.1（80,000+ 仿真）与 Thor 上 PX4 双栈 5-Seed × `N=16` 全量实测：**方法整体已站稳 WF2027 Main Technical Track（Method Paper），但论文叙事必须如实区分“多类隔离型栈”与“固定高底噪/小预算栈”的清晰边界，不可声称 `HandoverProbe` 在 `RAPTOR N=16` 上原始失效数领先 `Margin-Guided`。**
 
 1. **PX4 官方 `mc_nn_control`（5-Seed × `N=16`，最贴近真实多缺陷部署栈）——`HandoverProbe` 在核心多缺陷覆盖与速度指标上全面第一**：
    - **AUCC（覆盖率曲线下面积）**：`HandoverProbe` 达 **`0.4406`**，全场 #1，达到 `Margin-Guided (-rho_safe)`（`0.1562`）的 **2.82×**、`Tilt-Guided`（`0.1844`）的 **2.39×**、`HP-Flat`（`0.2281`）的 **1.93×**、`Random`（`0.1219`）的 **3.61×**（Vargha-Delaney $\hat{A}_{12} = 0.76\text{–}0.80$，全线大效应）。

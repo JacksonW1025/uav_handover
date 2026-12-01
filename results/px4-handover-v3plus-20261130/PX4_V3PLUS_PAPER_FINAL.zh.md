@@ -1,6 +1,6 @@
 # Thor Phase 6：RQ2 消融 `HP-CliffLock` 紧预算搜索代理双栈实测报告
 
-> **命名与可复现说明**：本报告统一采用 ISSTA 2027 论文正式方法名（主方法 `HandoverProbe`；RQ2 消融 `HP-CliffLock` 与 `HP-Flat`），与冻结 JSON 键名的 1:1 映射见 [results/README.md](../README.md)。
+> **命名与可复现说明**：本报告统一采用 WF2027 论文正式方法名（主方法 `HandoverProbe`；RQ2 消融 `HP-CliffLock` 与 `HP-Flat`），与冻结 JSON 键名的 1:1 映射见 [results/README.md](../README.md)。
 
 - **执行日期与环境**：`2026-11-30 CST`，NVIDIA Jetson AGX Thor（14-core ARM64, Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, Headless SITL）
 - **严格隔离目录**：`/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase6_v3plus/`
@@ -97,7 +97,7 @@
   - **`s3`（`0` 失效，最大倾角 `19.1°`）**：与 Phase 5 全部物理引导基线（`Tilt`, `Margin`, `HP-Flat`, `HandoverProbe` 在 `s3` 均为 `0/16`）一致，属于该随机种子在 `N=16` 下的固有低响应区；
   - **`s5`（`0` 失效，最大倾角 `25.4°`）**：升级 ②（`rho_ctrl`）**100% 根除了 Phase 5 的计划下降 `line` 陷阱**（0 轮误选计划下降 `line`，对比 Phase 5 的 5 轮），并推动 `T3` 爬升至 `20.1° (it07)` 与 `25.4° (it16)`，但在 `N=16` 内起步较慢未能赶在 16 轮内突破 `45°`（`Margin` 直到 `it13`、`Tilt`/`HP-Flat` 直到 `it15` 才压线突破）。
 
-### 3.3 论文级机制消融洞见（ISSTA §5.3 RQ2 讨论价值）
+### 3.3 论文级机制消融洞见（WF2027 §5.3 RQ2 讨论价值）
 
 1. **结构分桶与信号解耦（升级 ① + ②）在固定常驻缺陷栈上具有明确正收益**：将 `RAPTOR` AUCC 从 `0.1719` 推至 **`0.2344`（+36.4%，超越全部基线登顶 #1）**，TTFF 从 `12.20` 压至 **`9.80`（全场最快）**，确认失效数翻倍（`3 -> 6`），并彻底根除 `s5` 计划下降伪信号。
 2. **激进悬崖锁定（`0.50*p^2`）叠加减半探索系数（`0.70` vs `1.414`）在极小预算 `N=16` 下引入显著探索-利用权衡**：在 `p ≈ 0.55–0.78` 的中等退化区（尚未临崖），二次增益过早放大局部优势并压制未充分探索的互补桶，虽然能在 `RAPTOR s4` 与 `MCNN s2/s3` 爆发高产，但也拉大了跨种子方差（导致 `MCNN s1/s4` 回撤至 `0`）。

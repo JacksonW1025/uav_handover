@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 5 (ISSTA 2027 Method Paper): Unified 5-Seed x N=16 Fuzzing Campaign on PX4 official `mc_nn_control`.
+Phase 5 (WF2027 Method Paper): Unified 5-Seed x N=16 Fuzzing Campaign on PX4 official `mc_nn_control`.
 Must be invoked with the MCNN cleanroom venv python (`/home/car/.gemini/antigravity/brain/f3411c4c-de3d-4f87-af9b-8c4e4c7218d2/scratch/px4_mcnn_cleanroom/venv/bin/python`).
 
 Supports multi-worker parallel execution with strict per-worker isolation:

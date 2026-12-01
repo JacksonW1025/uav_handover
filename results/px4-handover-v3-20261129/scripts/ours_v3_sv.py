@@ -403,7 +403,7 @@ class BaselineSelector:
         return parent, {"selected_channel": None, "score": round(sc, 4)}
 
 
-# Non-breaking official ISSTA paper aliases (legacy class name kept for pickle compatibility)
+# Non-breaking official WF2027 paper aliases (legacy class name kept for pickle compatibility)
 HandoverProbeSelector = OursV3SVSelector
 
 PAPER_METHOD_LABELS: dict[str, str] = {

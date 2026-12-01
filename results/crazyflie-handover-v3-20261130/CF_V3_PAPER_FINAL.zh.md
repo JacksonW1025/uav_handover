@@ -1,6 +1,6 @@
 # Crazyflie 2.1 交接模糊测试与反事实归因论文结果总报告（`HandoverProbe` + $2^4=16$ 真值归因 + 2D 包线与开销审计）
 
-> **命名与可复现说明**：本报告统一采用 ISSTA 2027 论文正式方法名（主方法 `HandoverProbe`；RQ2 消融 `HP-NoSV` / `HP-Flat` / `HP-Static` / `HP-OnlineM2`），与冻结 JSON 键名的 1:1 映射见 [results/README.md](../README.md)。
+> **命名与可复现说明**：本报告统一采用 WF2027 论文正式方法名（主方法 `HandoverProbe`；RQ2 消融 `HP-NoSV` / `HP-Flat` / `HP-Static` / `HP-OnlineM2`），与冻结 JSON 键名的 1:1 映射见 [results/README.md](../README.md)。
 >
 > **核心结论**：在严格零循环论证的正式 Oracle（$\rho_{\text{safe}}$ + `Classic-Keep` $\epsilon_{\text{adm}}=0.05$ 门控 + 内层软件契约 $\Phi_2/\Phi_3/\Phi_4$）与 **~230,000+ 次 1000 Hz 原生固件锁步闭环仿真**下，完整 2 模块框架取得以下全部关键结果：
 > 1. **模块 1（`HandoverProbe`：正交解耦 $J_k$ 通道分桶 + 孪生相对退化 $\Delta\rho_{\text{twin}}$ 与短窗能量 $S_V$ 爬坡 + UCB 自适应调度）**：在零故障开关变异的极稀有固定栈 `Stack_T2 (1.1%)` 与 `Stack_T4B (1.3%)` 上均位列全场 #1（`HP-NoSV` `95.0%` 显著击败 `Tilt / Margin / Random`, $p=0.013\text{–}0.046$；`HandoverProbe` 双稀有栈均值 **`77.5%` #1**，领先第二名 `Lyapunov-SV` +10 个百分点），在稀疏 4 通道 `A_Sparse_4Ch` 与固定多缺陷栈 `FixedMulti` 上打破 `Margin-Guided (-rho_safe)` 的单类饥饿，并将 `INVALID` 废单率压低 **2×–4×**（`1.6%–8.2%` vs `Margin 6.1%–18.6%`）。

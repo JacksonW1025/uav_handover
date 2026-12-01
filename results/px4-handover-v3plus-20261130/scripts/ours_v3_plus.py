@@ -10,7 +10,7 @@ compatibility; see `HPCliffLockSelector` alias at EOF.
 Shared identically by PX4 `mc_nn_control`, PX4 `RAPTOR`, and Crazyflie 2.1
 (`Stack_T2`, `Stack_T4B`, `A_Sparse_4Ch`, `FixedMulti`).
 
-Four general algorithmic upgrades (ISSTA §4.2):
+Four general algorithmic upgrades (WF2027 §4.2):
   1. Three-state channel partitioning (Dormant / Selective / Omnipresent):
      - Dormant (m_k == 0, i.e. no phi_k and max J_1s <= tau_act): 0% budget.
      - Selective (0 < m_k < M): strict binary isolation bucket Q_k
@@ -507,5 +507,5 @@ class OursV3PlusSelector:
         }
 
 
-# Non-breaking official ISSTA paper alias (legacy class name kept for pickle compatibility)
+# Non-breaking official WF2027 paper alias (legacy class name kept for pickle compatibility)
 HPCliffLockSelector = OursV3PlusSelector

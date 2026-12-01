@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Unified platform-agnostic `Ours-v3-SV` fuzzer selector and fair baseline selectors
-(`random`, `tilt`, `margin`, `ours_nodiv`, `ours_v3_sv`) shared identically between
-PX4 `mc_nn_control` and PX4 `RAPTOR`.
+Unified platform-agnostic `HandoverProbe` (legacy artifact key `ours_v3_sv`)
+fuzzer selector and fair baseline selectors (`random`, `tilt`, `margin`,
+`ours_nodiv` -> `HP-Flat`, `ours_v3_sv` -> `HandoverProbe`) shared identically
+between PX4 `mc_nn_control` and PX4 `RAPTOR`.
 
 Zero platform magic numbers; pure 2-module separation (no online M2 budget tax).
-Strictly isolated under `phase5_v3_paper/`.
+Strictly isolated under `phase5_v3_paper/`. Legacy module/class names are
+preserved verbatim for frozen JSON and checkpoint.pkl pickle compatibility.
 """
 
 from __future__ import annotations
@@ -399,3 +401,19 @@ class BaselineSelector:
         sc = _prio(parent)
         self.n_sel[parent["run_id"]] = self.n_sel.get(parent["run_id"], 0) + 1
         return parent, {"selected_channel": None, "score": round(sc, 4)}
+
+
+# Non-breaking official ISSTA paper aliases (legacy class name kept for pickle compatibility)
+HandoverProbeSelector = OursV3SVSelector
+
+PAPER_METHOD_LABELS: dict[str, str] = {
+    "ours_v3_sv": "HandoverProbe",
+    "ours_v3_lite": "HP-NoSV",
+    "ours_nodiv": "HP-Flat",
+    "ours_v1_rr": "HP-Static",
+    "ours_v3_closed": "HP-OnlineM2",
+    "ours_v3_plus": "HP-CliffLock",
+    "margin": "Margin-Guided",
+    "tilt": "Tilt-Guided",
+    "random": "Random",
+}

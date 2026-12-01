@@ -45,7 +45,7 @@ For every scenario $x$, execute both handover trajectory $\tau_{\text{nn}}(x)$ a
 
 **Non-Circularity & Search-Proxy Separation**:
 - $\mathcal{O}(x)$ is strictly independent of the four-channel actuation discrepancy integrals $\{J_k, E_k\}_{k=1}^4$ and Lyapunov residual $S_V$ (`J_k ⊥ Oracle`).
-- All baselines and ablations—including the RQ4 `Ours-v3+` control-only search proxy $\rho_{\text{ctrl}} = \min(\rho_{S2}, \rho_{S3})$—are evaluated under this exact frozen formal oracle $\mathcal{O}(x)$.
+- All baselines and ablations—including the RQ2 `HP-CliffLock` (artifact key `ours_v3_plus`) control-only search proxy $\rho_{\text{ctrl}} = \min(\rho_{S2}, \rho_{S3})$—are evaluated under this exact frozen formal oracle $\mathcal{O}(x)$.
 
 ---
 

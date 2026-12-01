@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-Phase 6 (`Ours-v3+` / `ours_v3_plus`): Platform-agnostic, zero-hardcoding,
-zero-Oracle-drift upgrade over `Ours-v3-SV`.
+Phase 6 RQ2 Ablation `HP-CliffLock` (legacy artifact key `ours_v3_plus`):
+Platform-agnostic, zero-hardcoding, zero-Oracle-drift tight-budget search-proxy
+variant of `HandoverProbe` (legacy key `ours_v3_sv`).
+
+Legacy module/class names are preserved verbatim for frozen JSON and pickle
+compatibility; see `HPCliffLockSelector` alias at EOF.
 
 Shared identically by PX4 `mc_nn_control`, PX4 `RAPTOR`, and Crazyflie 2.1
 (`Stack_T2`, `Stack_T4B`, `A_Sparse_4Ch`, `FixedMulti`).
@@ -501,3 +505,7 @@ class OursV3PlusSelector:
             "covered": dict(self.covered),
             "best_margin": {k: round(v, 4) for k, v in self.best_margin.items() if v > -1e8},
         }
+
+
+# Non-breaking official ISSTA paper alias (legacy class name kept for pickle compatibility)
+HPCliffLockSelector = OursV3PlusSelector

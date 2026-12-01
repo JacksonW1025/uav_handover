@@ -26,34 +26,41 @@ with open(os.path.join(DATA_DIR, "f2_40case_2to4_attribution.json")) as f:
 with open(os.path.join(DATA_DIR, "f3_envelopes_transparency_overhead.json")) as f:
     f3 = json.load(f)
 
+F1_ONLY = "--f1-only" in sys.argv
+
 plt.rcParams.update({
     "font.sans-serif": ["DejaVu Sans", "Arial"],
+    "mathtext.fontset": "dejavusans",
     "axes.edgecolor": "#334155",
     "axes.linewidth": 0.9,
+    "axes.titlecolor": "#0F172A",
+    "axes.labelcolor": "#1E293B",
+    "xtick.color": "#334155",
+    "ytick.color": "#334155",
     "savefig.dpi": 300,
 })
 
 METHOD_STYLE = {
-    "Random-Uniform":   ("Random (Uniform)",  "#64748B", "--", 1.8),
-    "Random-Walk":      ("Random (Walk)",     "#94A3B8", ":",  1.6),
-    "Static-Entry":     ("Static-Entry",      "#0284C7", "-",  2.0),
-    "Tilt-Guided":      ("Tilt-Guided (-ρ)",  "#D97706", "-",  2.0),
-    "Lyapunov-SV":      ("Lyapunov S_V",      "#0D9488", "-",  2.2),
-    "Ours-NoDiversity": ("Ours (Σ J_k Abl.)", "#7C3AED", "-.", 1.9),
-    "Ours-4Ch-Jk":      ("Ours (4-Ch J_k)",   "#DC2626", "-",  2.4),
+    "Random-Uniform":   ("Random-Uniform",                           "#64748B", "--", 1.75),
+    "Random-Walk":      ("Random-Walk",                              "#94A3B8", ":",  1.65),
+    "Static-Entry":     ("Static-Entry",                             "#0284C7", "-",  1.95),
+    "Tilt-Guided":      (r"Margin-Guided ($-\rho_{\mathrm{safe}}$)", "#D97706", "-",  2.10),
+    "Lyapunov-SV":      (r"Lyapunov-SV ($S_V$)",                     "#0D9488", "-",  2.15),
+    "Ours-NoDiversity": (r"HP-Flat ($\Sigma J_k$)",                  "#7C3AED", "-.", 2.05),
+    "Ours-4Ch-Jk":      (r"HP-Static (4-Ch $J_k$)",                  "#DC2626", "-",  2.45),
 }
 METHODS = f1["methods"]
 
 # =========================================================================
 # FIG 1: fig_budget_curves.png (2x2: S1 & S2 x [Coverage Curve, Cumul Fails])
 # =========================================================================
-fig, axes = plt.subplots(2, 2, figsize=(13.6, 8.6), dpi=300)
+fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.1), dpi=300)
 fig.patch.set_facecolor("white")
 steps = np.arange(1, f1["budget"] + 1)
 
 for row_i, (st_key, st_title) in enumerate([
-    ("S1_native_warmup", "Setting 1: Native Default Warmup (warmup=1 reachable)"),
-    ("S2_no_warmup",     "Setting 2: Warmup Disabled (warmup=0, Safe-Zone Flat-Plateau Test)"),
+    ("S1_native_warmup", "Setting 1: Native Default Warmup (warmup = 1 reachable)"),
+    ("S2_no_warmup",     "Setting 2: Warmup Disabled (warmup = 0, Safe-Zone Flat-Plateau)"),
 ]):
     rs_all = f1["settings"][st_key]
     by_m = {m: [r for r in rs_all if r["method"] == m] for m in METHODS}
@@ -65,18 +72,21 @@ for row_i, (st_key, st_title) in enumerate([
         arr = np.array([r["cov_curve_indep"] for r in by_m[m]], dtype=float)
         mu = arr.mean(axis=0)
         sem = arr.std(axis=0) / np.sqrt(len(arr))
-        ax.plot(steps, mu, label=lbl, color=col, linestyle=ls, linewidth=lw)
-        ax.fill_between(steps, mu - sem, mu + sem, color=col, alpha=0.11)
+        zord = 5 if m in ("Ours-4Ch-Jk", "Ours-NoDiversity") else 3
+        ax.plot(steps, mu, label=lbl, color=col, linestyle=ls, linewidth=lw, zorder=zord)
+        ax.fill_between(steps, mu - sem, mu + sem, color=col, alpha=0.10, zorder=zord - 1)
     ax.set_xlim(1, 120)
     ax.set_ylim(0, 4.15)
     ax.set_xticks([10, 20, 40, 60, 80, 100, 120])
-    ax.set_xlabel("Total Simulation Budget (incl. INVALID)", fontsize=9, fontweight="bold")
-    ax.set_ylabel("Confirmed Independent Classes (/4)", fontsize=9, fontweight="bold")
-    ax.set_title(f"{st_title}\nA{row_i+1}. Cumulative T1–T4 Independent Root-Cause Coverage (mean ± SEM)", fontsize=9.5, fontweight="bold", pad=6)
-    ax.grid(True, linestyle="--", alpha=0.35)
-    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    if row_i == 0:
-        ax.legend(fontsize=7.6, loc="lower right", ncol=2, frameon=True, framealpha=0.92)
+    ax.set_xlabel("Total Simulation Budget (incl. INVALID)", fontsize=9.2, fontweight="bold")
+    ax.set_ylabel("Confirmed Independent Classes (/4)", fontsize=9.2, fontweight="bold")
+    ax.set_title(
+        f"{st_title}\nA{row_i+1}. Cumulative T1–T4 Independent Root-Cause Coverage (mean ± SEM)",
+        fontsize=9.6, fontweight="bold", pad=8,
+    )
+    ax.grid(True, linestyle="--", color="#CBD5E1", alpha=0.55)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
 
     # Right col: Cumulative Valid SAFETY_FAILUREs vs Budget
     ax = axes[row_i, 1]
@@ -85,58 +95,107 @@ for row_i, (st_key, st_title) in enumerate([
         arr = np.array([r["fail_curve"] for r in by_m[m]], dtype=float)
         mu = arr.mean(axis=0)
         sem = arr.std(axis=0) / np.sqrt(len(arr))
-        ax.plot(steps, mu, label=lbl, color=col, linestyle=ls, linewidth=lw)
-        ax.fill_between(steps, mu - sem, mu + sem, color=col, alpha=0.11)
+        zord = 5 if m in ("Ours-4Ch-Jk", "Ours-NoDiversity") else 3
+        ax.plot(steps, mu, label=lbl, color=col, linestyle=ls, linewidth=lw, zorder=zord)
+        ax.fill_between(steps, mu - sem, mu + sem, color=col, alpha=0.10, zorder=zord - 1)
     ax.set_xlim(1, 120)
     ax.set_xticks([10, 20, 40, 60, 80, 100, 120])
-    ax.set_xlabel("Total Simulation Budget (incl. INVALID)", fontsize=9, fontweight="bold")
-    ax.set_ylabel("Cumulative Valid SAFETY_FAILUREs", fontsize=9, fontweight="bold")
-    ax.set_title(f"{st_title}\nB{row_i+1}. Cumulative Valid Handover Failures (mean ± SEM, 10 seeds)", fontsize=9.5, fontweight="bold", pad=6)
-    ax.grid(True, linestyle="--", alpha=0.35)
-    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    if row_i == 1:
-        ax.legend(fontsize=7.6, loc="upper left", ncol=2, frameon=True, framealpha=0.92)
+    ax.set_xlabel("Total Simulation Budget (incl. INVALID)", fontsize=9.2, fontweight="bold")
+    ax.set_ylabel("Cumulative Valid SAFETY_FAILUREs", fontsize=9.2, fontweight="bold")
+    ax.set_title(
+        f"{st_title}\nB{row_i+1}. Cumulative Valid Handover Failures (mean ± SEM, 10 seeds)",
+        fontsize=9.6, fontweight="bold", pad=8,
+    )
+    ax.grid(True, linestyle="--", color="#CBD5E1", alpha=0.55)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
 
-plt.tight_layout(h_pad=2.0, w_pad=2.0)
+    # Non-overlapping diagnostic callout in the clean upper-left open region
+    arr_static = np.array([r["fail_curve"] for r in by_m["Ours-4Ch-Jk"]], dtype=float)
+    end_y = float(arr_static.mean(axis=0)[-1])
+    note_txt = (
+        f"HP-Static (red): stalls at {end_y:.1f} fails\n"
+        r"(pure $J_k$ lacks instability gradient)"
+        if row_i == 0
+        else f"HP-Static (red): stalls at {end_y:.1f} fails\n"
+        r"(flat plateau without $-\rho_{\mathrm{safe}}$ / $S_V$)"
+    )
+    ax.text(
+        0.03, 0.94, note_txt,
+        transform=ax.transAxes,
+        ha="left", va="top",
+        fontsize=8.2,
+        fontweight="bold",
+        color="#991B1B",
+        bbox=dict(boxstyle="round,pad=0.38", facecolor="#FEF2F2", edgecolor="#FCA5A5", linewidth=0.95),
+        zorder=8,
+    )
+
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.suptitle(
+    r"F1 Pilot Ablation (10 Seeds × Budget 120): Pure Input-Side $J_k$ Limitations Motivating HandoverProbe",
+    fontsize=11.4, fontweight="bold", color="#0F172A", y=0.985,
+)
+fig.legend(
+    handles, labels,
+    loc="upper center", bbox_to_anchor=(0.5, 0.946),
+    ncol=4, fontsize=8.6, frameon=True, facecolor="#F8FAFC", edgecolor="#CBD5E1",
+    columnspacing=1.5, handlelength=2.4,
+)
+plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.885], h_pad=2.1, w_pad=2.0)
 fig1_path = os.path.join(FIG_DIR, "fig_budget_curves.png")
 plt.savefig(fig1_path, dpi=300)
 plt.close()
 
 # =========================================================================
-# FIG 2: fig_ttff_and_invalid.png (TTFF Boxplots + INVALID & LATENT Audit)
+# FIG 2: fig_ttff_and_invalid.png (TTFF Boxplots + INVALID Gate Audit)
 # =========================================================================
-fig, axes = plt.subplots(1, 3, figsize=(16.5, 5.2), dpi=300)
+fig, axes = plt.subplots(1, 3, figsize=(16.8, 5.5), dpi=300)
 fig.patch.set_facecolor("white")
 
-short_lbls = ["Rand\nUnif", "Rand\nWalk", "Static\nEntry", "Tilt\n(-ρ)", "Lyap\nS_V", "Ours\nΣJ_k", "Ours\n4Ch"]
+short_lbls = [
+    "Random\nUnif",
+    "Random\nWalk",
+    "Static\nEntry",
+    "Margin\n" + r"($-\rho$)",
+    "Lyapunov\n" + r"($S_V$)",
+    "HP-Flat\n" + r"($\Sigma J_k$)",
+    "HP-Static\n" + r"(4-Ch $J_k$)",
+]
 cols = [METHOD_STYLE[m][1] for m in METHODS]
 
-# Panel A: Setting 1 TTFF Distribution for T1, T2, T3, T4 (mean across seeds; uncensored cap=121)
+# Panel A: Setting 1 4-Class Mean TTFF Boxplot
 ax = axes[0]
 rs_s1 = f1["settings"]["S1_native_warmup"]
 by_s1 = {m: [r for r in rs_s1 if r["method"] == m] for m in METHODS}
-# Show grouped boxplot of "Time to reach >=3 classes" or per-class median TTFF -> prompt asks TTFF boxplot across classes!
-# Let's plot TTFF boxplot of each method for the HARDEST class (T2) + overlay median T1/T3/T4 markers, OR 4-class average TTFF!
-# Even clearer: Boxplot of per-seed Mean TTFF across T1..T4 (censored at 121 if undiscovered) in S1!
 data_s1_ttff = []
 for m in METHODS:
     vals = []
     for r in by_s1[m]:
-        t_list = [(r["ttff_indep"][f"T{k}"] if r["ttff_indep"][f"T{k}"] is not None else 121) for k in (1,2,3,4)]
+        t_list = [(r["ttff_indep"][f"T{k}"] if r["ttff_indep"][f"T{k}"] is not None else 121) for k in (1, 2, 3, 4)]
         vals.append(float(np.mean(t_list)))
     data_s1_ttff.append(vals)
 
-bp = ax.boxplot(data_s1_ttff, patch_artist=True, widths=0.55,
-                medianprops=dict(color="#0F172A", linewidth=1.8),
-                whiskerprops=dict(color="#334155"), capprops=dict(color="#334155"))
+bp = ax.boxplot(
+    data_s1_ttff, patch_artist=True, widths=0.56, showmeans=True,
+    medianprops=dict(color="#0F172A", linewidth=1.9),
+    meanprops=dict(marker="D", markerfacecolor="#FFFFFF", markeredgecolor="#0F172A", markersize=4.2),
+    whiskerprops=dict(color="#475569", linewidth=1.0),
+    capprops=dict(color="#475569", linewidth=1.0),
+    flierprops=dict(marker="o", markersize=4.5, markeredgecolor="#475569", alpha=0.8),
+)
 for patch, c in zip(bp["boxes"], cols):
-    patch.set_facecolor(c); patch.set_alpha(0.75)
-ax.set_xticklabels(short_lbls, fontsize=8)
-ax.set_ylabel("Mean 4-Class TTFF (Simulations, cap=121)", fontsize=9, fontweight="bold")
-ax.set_title("A. Setting 1 (Native Warmup): 4-Class Mean TTFF\n(Lower = Faster Coverage of T1–T4)", fontsize=9.8, fontweight="bold", pad=8)
+    patch.set_facecolor(c)
+    patch.set_alpha(0.76)
+    patch.set_edgecolor("#1E293B")
+    patch.set_linewidth(0.8)
+ax.set_xticklabels(short_lbls, fontsize=8.0)
+ax.set_ylabel("Mean 4-Class TTFF (Simulations, cap = 121)", fontsize=9.1, fontweight="bold")
+ax.set_title("A. Setting 1 (Native Warmup): 4-Class Mean TTFF\n(Lower = Faster Coverage of T1–T4)", fontsize=9.7, fontweight="bold", pad=8)
 ax.set_ylim(0, 115)
-ax.grid(axis="y", linestyle="--", alpha=0.35)
-ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+ax.grid(axis="y", linestyle="--", color="#CBD5E1", alpha=0.55)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
 
 # Panel B: Setting 2 (warmup=0) 4-Class Mean TTFF Boxplot
 ax = axes[1]
@@ -146,49 +205,76 @@ data_s2_ttff = []
 for m in METHODS:
     vals = []
     for r in by_s2[m]:
-        t_list = [(r["ttff_indep"][f"T{k}"] if r["ttff_indep"][f"T{k}"] is not None else 121) for k in (1,2,3,4)]
+        t_list = [(r["ttff_indep"][f"T{k}"] if r["ttff_indep"][f"T{k}"] is not None else 121) for k in (1, 2, 3, 4)]
         vals.append(float(np.mean(t_list)))
     data_s2_ttff.append(vals)
 
-bp2 = ax.boxplot(data_s2_ttff, patch_artist=True, widths=0.55,
-                 medianprops=dict(color="#0F172A", linewidth=1.8),
-                 whiskerprops=dict(color="#334155"), capprops=dict(color="#334155"))
+bp2 = ax.boxplot(
+    data_s2_ttff, patch_artist=True, widths=0.56, showmeans=True,
+    medianprops=dict(color="#0F172A", linewidth=1.9),
+    meanprops=dict(marker="D", markerfacecolor="#FFFFFF", markeredgecolor="#0F172A", markersize=4.2),
+    whiskerprops=dict(color="#475569", linewidth=1.0),
+    capprops=dict(color="#475569", linewidth=1.0),
+    flierprops=dict(marker="o", markersize=4.5, markeredgecolor="#475569", alpha=0.8),
+)
 for patch, c in zip(bp2["boxes"], cols):
-    patch.set_facecolor(c); patch.set_alpha(0.75)
-ax.set_xticklabels(short_lbls, fontsize=8)
-ax.set_ylabel("Mean 4-Class TTFF (Simulations, cap=121)", fontsize=9, fontweight="bold")
-ax.set_title("B. Setting 2 (Warmup=0): 4-Class Mean TTFF\n(Subtle T2/T4-B Discovery Speed)", fontsize=9.8, fontweight="bold", pad=8)
+    patch.set_facecolor(c)
+    patch.set_alpha(0.76)
+    patch.set_edgecolor("#1E293B")
+    patch.set_linewidth(0.8)
+ax.set_xticklabels(short_lbls, fontsize=8.0)
+ax.set_ylabel("Mean 4-Class TTFF (Simulations, cap = 121)", fontsize=9.1, fontweight="bold")
+ax.set_title("B. Setting 2 (Warmup = 0): 4-Class Mean TTFF\n(Subtle T2 / T4-B Flat-Plateau Discovery Speed)", fontsize=9.7, fontweight="bold", pad=8)
 ax.set_ylim(0, 125)
-ax.grid(axis="y", linestyle="--", alpha=0.35)
-ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+ax.grid(axis="y", linestyle="--", color="#CBD5E1", alpha=0.55)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
 
-# Panel C: Classic-Keep INVALID Interception Rate (%) & LATENT_VIOLATION Share (%)
+# Panel C: Classic-Keep INVALID Interception Rate (%)
 ax = axes[2]
 x = np.arange(len(METHODS))
 w = 0.36
 inv_s1 = [100.0 * np.mean([r["invalid_filtered"] for r in by_s1[m]]) / 120.0 for m in METHODS]
 inv_s2 = [100.0 * np.mean([r["invalid_filtered"] for r in by_s2[m]]) / 120.0 for m in METHODS]
-lat_s2 = [100.0 * np.mean([r["latent_count"] for r in by_s2[m]]) / 120.0 for m in METHODS]
 
-b1 = ax.bar(x - w/2, inv_s1, width=w, label="INVALID Filtered % (S1)", color="#EF4444", alpha=0.85, edgecolor="#1E293B", linewidth=0.6)
-b2 = ax.bar(x + w/2, inv_s2, width=w, label="INVALID Filtered % (S2)", color="#F97316", alpha=0.85, edgecolor="#1E293B", linewidth=0.6)
+# Subtle shaded highlight bands contrasting high-waste end-to-end baselines vs low-waste J_k arms
+ax.axvspan(1.55, 4.45, color="#FEF2F2", alpha=0.72, zorder=0)
+ax.axvspan(4.55, 6.45, color="#ECFDF5", alpha=0.72, zorder=0)
+
+b1 = ax.bar(x - w/2, inv_s1, width=w, label="INVALID Filtered % (S1)", color="#DC2626", alpha=0.86, edgecolor="#1E293B", linewidth=0.6, zorder=3)
+b2 = ax.bar(x + w/2, inv_s2, width=w, label="INVALID Filtered % (S2)", color="#F59E0B", alpha=0.88, edgecolor="#1E293B", linewidth=0.6, zorder=3)
 for b in b1:
-    ax.text(b.get_x() + b.get_width()/2, b.get_height() + 0.4, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=6.8)
+    ax.text(b.get_x() + b.get_width()/2, b.get_height() + 0.38, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#7F1D1D")
 for b in b2:
-    ax.text(b.get_x() + b.get_width()/2, b.get_height() + 0.4, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=6.8)
-ax.set_xticks(x)
-ax.set_xticklabels(short_lbls, fontsize=8)
-ax.set_ylim(0, 22)
-ax.set_ylabel("Classic-Keep INVALID Interception Rate (%)", fontsize=9, fontweight="bold")
-ax.set_title("C. Classic-Keep Admissibility Gate (ρ_cls < 0.05)\n(Unflyable False Positives Blocked per Arm)", fontsize=9.8, fontweight="bold", pad=8)
-ax.legend(fontsize=8, loc="upper right", frameon=True, framealpha=0.92)
-ax.grid(axis="y", linestyle="--", alpha=0.35)
-ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
+    ax.text(b.get_x() + b.get_width()/2, b.get_height() + 0.38, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#92400E")
 
-plt.tight_layout(w_pad=1.8)
+ax.text(3.0, 20.1, "End-to-End Baselines\n11.3%–16.5% INVALID", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#991B1B")
+ax.text(5.5, 11.4, "HP Ablations\n2.8%–6.4%\n(2×–5× lower)", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#166534")
+
+ax.set_xticks(x)
+ax.set_xticklabels(short_lbls, fontsize=8.0)
+ax.set_ylim(0, 23.5)
+ax.set_ylabel("Classic-Keep INVALID Interception Rate (%)", fontsize=9.1, fontweight="bold")
+ax.set_title(r"C. Classic-Keep Admissibility Gate ($\rho_{\mathrm{cls}} < 0.05$)" + "\n(Unflyable False Positives Blocked per Arm)", fontsize=9.7, fontweight="bold", pad=8)
+ax.legend(fontsize=7.9, loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", framealpha=0.95)
+ax.grid(axis="y", linestyle="--", color="#CBD5E1", alpha=0.55, zorder=1)
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+fig.suptitle(
+    r"F1 Pilot Ablation (10 Seeds × Budget 120): Discovery Speed (TTFF) & Classic-Keep INVALID Interception",
+    fontsize=11.4, fontweight="bold", color="#0F172A", y=0.985,
+)
+plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.935], w_pad=1.9)
 fig2_path = os.path.join(FIG_DIR, "fig_ttff_and_invalid.png")
 plt.savefig(fig2_path, dpi=300)
 plt.close()
+
+if F1_ONLY:
+    print("Regenerated F1 ablation figures only (frozen JSONs untouched):")
+    for p in [fig1_path, fig2_path]:
+        print(" ", p, f"({os.path.getsize(p)//1024} KB)")
+    sys.exit(0)
 
 # =========================================================================
 # FIG 3: fig_attribution_benchmark.png (40-Case Exhaustive 2^4=16 Audit)

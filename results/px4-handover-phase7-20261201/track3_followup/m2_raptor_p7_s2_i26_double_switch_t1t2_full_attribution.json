@@ -1,0 +1,112 @@
+{
+  "platform": "raptor",
+  "label": "raptor_p7_s2_i26_double_switch_t1t2",
+  "source_run_id": "p7r_ours_v3_sv_s2_i26",
+  "genome": {
+    "family": "double_switch",
+    "speed_m_s": 2.994,
+    "t_accel_s": 2.4861,
+    "tau_sw_s": 1.2,
+    "turn_radius_m": 2.4859,
+    "turn_sign": 1.0,
+    "yaw_offset_deg": 0.0,
+    "climb_z_m": -0.284,
+    "sp_rate_hz": 50.0,
+    "resume_after_s": 0.2396,
+    "neural1_dur_s": 0.7748,
+    "classic_gap_s": 0.9616
+  },
+  "steps": [
+    {
+      "step": 0,
+      "name": "Step0_Original_Failure",
+      "intervention": "None (native RAPTOR RINI=0, RTGT=0, RREC=0)",
+      "max_tilt_deg": 50.27,
+      "max_alt_loss_m": 0.1335,
+      "rho_safe": -0.11711,
+      "failed": true,
+      "failure_reasons": [
+        "safety: tilt exceeded (46.6deg)",
+        "S2_TILT(50.3deg)"
+      ],
+      "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase7_px4_strengthen/raptor_b32/ours_v3_sv_s2/p7r_ours_v3_sv_s2_i26"
+    },
+    {
+      "wall_s": 41.6,
+      "max_tilt_deg": 48.428,
+      "max_alt_loss_m": 0.1718,
+      "rho_safe": -0.07618,
+      "failed": true,
+      "failure_reasons": [
+        "safety: tilt exceeded (45.8deg)",
+        "S2_TILT(48.4deg)"
+      ],
+      "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase7_px4_strengthen/track3_followup/m2_raptor_p7_s2_i26_double_switch_t1t2/Step1_Strip_T3_Ref",
+      "step": 1,
+      "name": "Step1_Strip_T3_Ref",
+      "intervention": "Strip T3 (200Hz, resume_after=0, RTGT=2, RREC=2.0), keep RINI=0"
+    },
+    {
+      "wall_s": 39.79,
+      "max_tilt_deg": 48.451,
+      "max_alt_loss_m": 0.1615,
+      "rho_safe": -0.07669,
+      "failed": true,
+      "failure_reasons": [
+        "safety: tilt exceeded (45.5deg)",
+        "S2_TILT(48.5deg)"
+      ],
+      "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase7_px4_strengthen/track3_followup/m2_raptor_p7_s2_i26_double_switch_t1t2/Step2_Strip_T3_T2_RINI4",
+      "step": 2,
+      "name": "Step2_Strip_T3_T2_RINI4",
+      "intervention": "Strip T3 + T2 (RINI=4 warmed GRU)"
+    },
+    {
+      "step": 3,
+      "name": "Step3_Keep_Classic",
+      "intervention": "Keep classic PX4 controller throughout (reused paired twin)",
+      "max_tilt_deg": 39.612,
+      "max_alt_loss_m": 0.0795,
+      "rho_safe": 0.11973,
+      "failed": false,
+      "failure_reasons": [],
+      "wall_s": 46.05,
+      "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase7_px4_strengthen/raptor_b32/ours_v3_sv_s2/p7r_ours_v3_sv_s2_i26_classic"
+    }
+  ],
+  "minimal_root_cause": "T1_POLICY_MARGIN_RESIDUAL",
+  "leave_one_in": [
+    {
+      "layer_kept": "T2_GRU_only",
+      "source_step": "Step1_Strip_T3_Ref",
+      "failed": true,
+      "max_tilt_deg": 48.428,
+      "max_alt_loss_m": 0.1718
+    },
+    {
+      "layer_kept": "T3_ref_only",
+      "wall_s": 39.33,
+      "max_tilt_deg": 49.831,
+      "max_alt_loss_m": 0.1229,
+      "rho_safe": -0.10736,
+      "failed": true,
+      "failure_reasons": [
+        "safety: tilt exceeded (46.3deg)",
+        "S2_TILT(49.8deg)"
+      ],
+      "out_dir": "/home/car/uav_handover/uav_lab/.local/handover-fuzz-pilot-20261129/phase7_px4_strengthen/track3_followup/m2_raptor_p7_s2_i26_double_switch_t1t2/LOI_T3_Only",
+      "step": 9,
+      "name": "LOI_T3_Only",
+      "intervention": "Keep native T3 (RTGT=0, RREC=0) + Strip T2 GRU (RINI=4)"
+    }
+  ],
+  "interaction_logic": "T1_POLICY_RESIDUAL_INVARIANT (persists after stripping T3 and T2; Keep-Classic safe)",
+  "fresh_sitl_runs": 3,
+  "counterfactual_runs_reverse_chain": 3,
+  "counterfactual_runs_total_incl_loi": 4,
+  "hics_after_targeted_fix": {
+    "hics_tilt_pct": 17.1,
+    "hics_alt_loss_pct": 0.0
+  },
+  "mechanism_ground_truth_match": true
+}

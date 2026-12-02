@@ -1,0 +1,160 @@
+diff --git a/src/modules/mc_nn_control/mc_nn_control.cpp b/src/modules/mc_nn_control/mc_nn_control.cpp
+index 84aa2ca5..3717b654 100644
+--- a/src/modules/mc_nn_control/mc_nn_control.cpp
++++ b/src/modules/mc_nn_control/mc_nn_control.cpp
+@@ -372,9 +372,14 @@ void MulticopterNeuralNetworkControl::CheckModeRegistration()
+ 
+ void MulticopterNeuralNetworkControl::check_setpoint_validity(vehicle_local_position_s &_position)
+ {
+-	const float _setpoint_age = (hrt_absolute_time() - _trajectory_setpoint.timestamp) * 1e-6f;
+-
+-	if (_setpoint_age < 0.0f || _setpoint_age > 1.0f) {
++	const bool pos_finite = PX4_ISFINITE(_trajectory_setpoint.position[0])
++				&& PX4_ISFINITE(_trajectory_setpoint.position[1])
++				&& PX4_ISFINITE(_trajectory_setpoint.position[2]);
++	const float _setpoint_age = (_trajectory_setpoint.timestamp > 0)
++				    ? ((hrt_absolute_time() - _trajectory_setpoint.timestamp) * 1e-6f)
++				    : 2.0f;
++
++	if (!pos_finite || _setpoint_age < 0.0f || _setpoint_age > 1.0f) {
+ 		reset_trajectory_setpoint(_position);
+ 		PX4_INFO("Age: %.2f s, resetting trajectory setpoint to current position", (double)_setpoint_age);
+ 	}
+@@ -487,18 +492,38 @@ void MulticopterNeuralNetworkControl::PopulateInputTensor()
+ 					     _angular_velocity.xyz[2]);
+ 	angular_vel_local = frame_transf * angular_vel_local;
+ 
+-	_input_tensor->data.f[0] = trajectory_setpoint_local(0) - position_local(0);
+-	_input_tensor->data.f[1] = trajectory_setpoint_local(1) - position_local(1);
+-	_input_tensor->data.f[2] = trajectory_setpoint_local(2) - position_local(2);
+-	_input_tensor->data.f[3] = _attitude_local_mat(0, 0);
+-	_input_tensor->data.f[4] = _attitude_local_mat(0, 1);
+-	_input_tensor->data.f[5] = _attitude_local_mat(0, 2);
+-	_input_tensor->data.f[6] = _attitude_local_mat(1, 0);
+-	_input_tensor->data.f[7] = _attitude_local_mat(1, 1);
+-	_input_tensor->data.f[8] = _attitude_local_mat(1, 2);
+-	_input_tensor->data.f[9] = linear_velocity_local(0);
+-	_input_tensor->data.f[10] = linear_velocity_local(1);
+-	_input_tensor->data.f[11] = linear_velocity_local(2);
++	// Rotate world-frame ENU observations into target-heading frame so the policy is yaw-invariant.
++	// Policy equilibrium is ENU yaw = 0 (NED yaw = +pi/2), hence yaw_enu = pi/2 - yaw_target_ned.
++	float yaw_target_ned = _yaw_sp_latched;
++
++	if (PX4_ISFINITE(_trajectory_setpoint.yaw)) {
++		yaw_target_ned = _trajectory_setpoint.yaw;
++		_yaw_sp_latched = yaw_target_ned;
++
++	} else if (!PX4_ISFINITE(yaw_target_ned)) {
++		yaw_target_ned = matrix::Eulerf(attitude).psi();
++		_yaw_sp_latched = yaw_target_ned;
++	}
++
++	const float yaw_enu = M_PI_2_F - yaw_target_ned;
++	const matrix::Dcmf rot_yaw_inv = matrix::Dcmf(matrix::Eulerf(0.0f, 0.0f, -yaw_enu));
++
++	const matrix::Vector3f pos_err_yaw = rot_yaw_inv * (trajectory_setpoint_local - position_local);
++	const matrix::Vector3f vel_yaw = rot_yaw_inv * linear_velocity_local;
++	const matrix::Dcmf att_yaw = rot_yaw_inv * _attitude_local_mat;
++
++	_input_tensor->data.f[0] = pos_err_yaw(0);
++	_input_tensor->data.f[1] = pos_err_yaw(1);
++	_input_tensor->data.f[2] = pos_err_yaw(2);
++	_input_tensor->data.f[3] = att_yaw(0, 0);
++	_input_tensor->data.f[4] = att_yaw(0, 1);
++	_input_tensor->data.f[5] = att_yaw(0, 2);
++	_input_tensor->data.f[6] = att_yaw(1, 0);
++	_input_tensor->data.f[7] = att_yaw(1, 1);
++	_input_tensor->data.f[8] = att_yaw(1, 2);
++	_input_tensor->data.f[9] = vel_yaw(0);
++	_input_tensor->data.f[10] = vel_yaw(1);
++	_input_tensor->data.f[11] = vel_yaw(2);
+ 	_input_tensor->data.f[12] = angular_vel_local(0);
+ 	_input_tensor->data.f[13] = angular_vel_local(1);
+ 	_input_tensor->data.f[14] = angular_vel_local(2);
+@@ -511,6 +536,11 @@ void MulticopterNeuralNetworkControl::PopulateInputTensor()
+ 
+ void MulticopterNeuralNetworkControl::PublishOutput(float *command_actions)
+ {
++	_vehicle_control_mode_sub.update(&_vehicle_control_mode);
++
++	if (_vehicle_control_mode.flag_control_allocation_enabled) {
++		return;
++	}
+ 
+ 	actuator_motors_s actuator_motors;
+ 	actuator_motors.timestamp = hrt_absolute_time();
+@@ -626,6 +656,8 @@ void MulticopterNeuralNetworkControl::Run()
+ 	// Check if navigation mode is set to Neural Control
+ 	vehicle_status_s vehicle_status;
+ 
++	_vehicle_control_mode_sub.update(&_vehicle_control_mode);
++
+ 	if (_vehicle_status_sub.updated()) {
+ 		_vehicle_status_sub.copy(&vehicle_status);
+ 		const bool prev_use_neural = _use_neural;
+@@ -634,6 +666,7 @@ void MulticopterNeuralNetworkControl::Run()
+ 		if (!prev_use_neural && _use_neural) {
+ 			ConfigureNeuralFlightMode(_mode_id);
+ 			ReportActionRange();
++			_yaw_sp_latched = matrix::Eulerf(matrix::Quatf(_attitude.q)).psi();
+ 
+ 			// Without a setpoint of its own the mode holds the position it was entered at
+ 			if (!PX4_ISFINITE(_trajectory_setpoint.position[0])
+@@ -669,10 +702,17 @@ void MulticopterNeuralNetworkControl::Run()
+ 
+ 	if (!_use_neural || !_mapping_valid) {
+ 		// If the neural network flight mode is not enabled, do nothing. A network that
+-		// misbehaved is trusted again once the mode has been left.
++		// misbehaved is trusted again once the mode has been left. Clear cached setpoint
++		// so re-entry never chases a stale target from an earlier session.
+ 		_output_fault = false;
+ 		_reported_observation_fault = nn_control::ObservationFault::None;
+ 		_have_last_command = false;
++		_trajectory_setpoint.timestamp = 0;
++		_trajectory_setpoint.position[0] = NAN;
++		_trajectory_setpoint.position[1] = NAN;
++		_trajectory_setpoint.position[2] = NAN;
++		_trajectory_setpoint.yaw = NAN;
++		_yaw_sp_latched = NAN;
+ 		perf_end(_loop_perf);
+ 		return;
+ 	}
+@@ -746,6 +786,9 @@ void MulticopterNeuralNetworkControl::Run()
+ 					_trajectory_setpoint = _trajectory_setpoint_temp;
+ 				}
+ 			}
++
++			// Ensure no NaN or stale setpoint persists across re-entry or setpoint dropout
++			check_setpoint_validity(_position);
+ 		}
+ 
+ 		PopulateInputTensor();
+diff --git a/src/modules/mc_nn_control/mc_nn_control.hpp b/src/modules/mc_nn_control/mc_nn_control.hpp
+index f2db6e0b..baf4eb43 100644
+--- a/src/modules/mc_nn_control/mc_nn_control.hpp
++++ b/src/modules/mc_nn_control/mc_nn_control.hpp
+@@ -69,6 +69,7 @@
+ #include <uORB/topics/vehicle_attitude.h>
+ #include <uORB/topics/vehicle_angular_velocity.h>
+ #include <uORB/topics/vehicle_status.h>
++#include <uORB/topics/vehicle_control_mode.h>
+ #include <uORB/topics/register_ext_component_reply.h>
+ #include <uORB/topics/arming_check_request.h>
+ #include <uORB/topics/parameter_update.h>
+@@ -137,6 +138,7 @@ private:
+ 	uORB::Subscription _register_ext_component_reply_sub{ORB_ID(register_ext_component_reply)};
+ 	uORB::Subscription _arming_check_request_sub{ORB_ID(arming_check_request)};
+ 	uORB::Subscription _vehicle_status_sub{ORB_ID(vehicle_status)};
++	uORB::Subscription _vehicle_control_mode_sub{ORB_ID(vehicle_control_mode)};
+ 	uORB::Subscription _position_sub{ORB_ID(vehicle_local_position)};
+ 	uORB::Subscription _trajectory_setpoint_sub{ORB_ID(trajectory_setpoint)};
+ 	uORB::Subscription _attitude_sub{ORB_ID(vehicle_attitude)};
+@@ -195,6 +197,8 @@ private:
+ 	vehicle_local_position_s _position{};
+ 	vehicle_attitude_s _attitude{};
+ 	manual_control_setpoint_s _manual_control_setpoint{};
++	vehicle_control_mode_s _vehicle_control_mode{};
++	float _yaw_sp_latched{NAN};
+ 
+ 	DEFINE_PARAMETERS(
+ 		(ParamInt<px4::params::MC_NN_MAX_RPM>) _param_mc_nn_max_rpm,

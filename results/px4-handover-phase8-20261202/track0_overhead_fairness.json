@@ -1,0 +1,629 @@
+{
+  "schema_version": "phase8_track0_overhead_fairness_20261202",
+  "generated_at_utc": "2026-12-01T17:54:44.931204+00:00",
+  "scanned_always_paired_iterations": {
+    "mc_nn_control": 736,
+    "raptor": 880,
+    "total_paired_iters": 1616,
+    "total_sitl_runs_in_paired_iters": 3232,
+    "note_retro_mcnn_s1_s3": "9 MCNN arms (random/tilt/ours_nodiv s1..s3) were reused from Phase 1/4 with failure-only Classic-Keep confirmation; all remaining 46 MCNN arms and all 30 RAPTOR arms ran always-paired Classic-Keep on every iteration."
+  },
+  "single_sim_wall_clock_s": {
+    "mc_nn_control": {
+      "neural": {
+        "n": 736,
+        "mean": 41.74,
+        "std": 4.05,
+        "median": 40.73,
+        "q25": 39.7,
+        "q75": 42.38,
+        "iqr": 2.68,
+        "min": 31.53,
+        "max": 78.81,
+        "sum_s": 30722.4,
+        "sum_h": 8.534
+      },
+      "classic_keep": {
+        "n": 736,
+        "mean": 42.09,
+        "std": 3.48,
+        "median": 40.93,
+        "q25": 39.91,
+        "q75": 42.73,
+        "iqr": 2.82,
+        "min": 37.48,
+        "max": 58.64,
+        "sum_s": 30981.6,
+        "sum_h": 8.606
+      },
+      "paired_iter_total": {
+        "n": 736,
+        "mean": 83.84,
+        "std": 7.18,
+        "median": 81.66,
+        "q25": 79.65,
+        "q75": 85.27,
+        "iqr": 5.62,
+        "min": 71.09,
+        "max": 118.31,
+        "sum_s": 61704.0,
+        "sum_h": 17.14
+      },
+      "classic_share_of_paired_pct": 50.21,
+      "total_compute_hours_paired": 17.14
+    },
+    "raptor": {
+      "neural": {
+        "n": 880,
+        "mean": 46.22,
+        "std": 3.19,
+        "median": 46.56,
+        "q25": 45.15,
+        "q75": 47.87,
+        "iqr": 2.72,
+        "min": 33.57,
+        "max": 62.91,
+        "sum_s": 40671.7,
+        "sum_h": 11.298
+      },
+      "classic_keep": {
+        "n": 880,
+        "mean": 46.89,
+        "std": 1.9,
+        "median": 46.86,
+        "q25": 45.58,
+        "q75": 48.11,
+        "iqr": 2.54,
+        "min": 42.8,
+        "max": 55.44,
+        "sum_s": 41260.1,
+        "sum_h": 11.461
+      },
+      "paired_iter_total": {
+        "n": 880,
+        "mean": 93.1,
+        "std": 4.51,
+        "median": 93.31,
+        "q25": 90.54,
+        "q75": 95.92,
+        "iqr": 5.38,
+        "min": 76.5,
+        "max": 110.02,
+        "sum_s": 81931.8,
+        "sum_h": 22.759
+      },
+      "classic_share_of_paired_pct": 50.36,
+      "total_compute_hours_paired": 22.759
+    }
+  },
+  "arm_budget_fairness": {
+    "mcnn_N16_always_paired": {
+      "arms": {
+        "random": {
+          "official_name": "Random",
+          "platform": "mc_nn_control",
+          "budget": 16,
+          "paired_seeds_count": 7,
+          "paired_seeds": [
+            "s10",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "mean_seed_nn_s": 649.8,
+          "mean_seed_cls_s": 650.6,
+          "mean_seed_total_s": 1300.4,
+          "mean_seed_total_min": 21.67,
+          "std_seed_total_s": 25.3,
+          "classic_keep_share_pct": 50.03
+        },
+        "tilt": {
+          "official_name": "Tilt",
+          "platform": "mc_nn_control",
+          "budget": 16,
+          "paired_seeds_count": 7,
+          "paired_seeds": [
+            "s10",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "mean_seed_nn_s": 687.1,
+          "mean_seed_cls_s": 694.0,
+          "mean_seed_total_s": 1381.1,
+          "mean_seed_total_min": 23.02,
+          "std_seed_total_s": 93.7,
+          "classic_keep_share_pct": 50.25
+        },
+        "margin": {
+          "official_name": "Margin",
+          "platform": "mc_nn_control",
+          "budget": 16,
+          "paired_seeds_count": 10,
+          "paired_seeds": [
+            "s1",
+            "s10",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "mean_seed_nn_s": 657.3,
+          "mean_seed_cls_s": 661.7,
+          "mean_seed_total_s": 1318.9,
+          "mean_seed_total_min": 21.98,
+          "std_seed_total_s": 47.1,
+          "classic_keep_share_pct": 50.17
+        },
+        "ours_nodiv": {
+          "official_name": "HP-Flat",
+          "platform": "mc_nn_control",
+          "budget": 16,
+          "paired_seeds_count": 7,
+          "paired_seeds": [
+            "s10",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "mean_seed_nn_s": 679.3,
+          "mean_seed_cls_s": 696.9,
+          "mean_seed_total_s": 1376.2,
+          "mean_seed_total_min": 22.94,
+          "std_seed_total_s": 101.9,
+          "classic_keep_share_pct": 50.66
+        },
+        "ours_v3_sv": {
+          "official_name": "HandoverProbe",
+          "platform": "mc_nn_control",
+          "budget": 16,
+          "paired_seeds_count": 10,
+          "paired_seeds": [
+            "s1",
+            "s10",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "mean_seed_nn_s": 669.3,
+          "mean_seed_cls_s": 671.4,
+          "mean_seed_total_s": 1340.7,
+          "mean_seed_total_min": 22.35,
+          "std_seed_total_s": 41.3,
+          "classic_keep_share_pct": 50.09
+        },
+        "ours_v3_plus": {
+          "official_name": "HP-CliffLock",
+          "platform": "mc_nn_control",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 668.7,
+          "mean_seed_cls_s": 671.9,
+          "mean_seed_total_s": 1340.7,
+          "mean_seed_total_min": 22.34,
+          "std_seed_total_s": 46.8,
+          "classic_keep_share_pct": 50.12
+        }
+      },
+      "cross_arm_total_wall_spread_pct": 6.01
+    },
+    "raptor_N16_always_paired": {
+      "arms": {
+        "random": {
+          "official_name": "Random",
+          "platform": "raptor",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 751.5,
+          "mean_seed_cls_s": 747.8,
+          "mean_seed_total_s": 1499.3,
+          "mean_seed_total_min": 24.99,
+          "std_seed_total_s": 25.9,
+          "classic_keep_share_pct": 49.88
+        },
+        "tilt": {
+          "official_name": "Tilt",
+          "platform": "raptor",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 756.1,
+          "mean_seed_cls_s": 767.6,
+          "mean_seed_total_s": 1523.7,
+          "mean_seed_total_min": 25.4,
+          "std_seed_total_s": 31.7,
+          "classic_keep_share_pct": 50.38
+        },
+        "margin": {
+          "official_name": "Margin",
+          "platform": "raptor",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 766.9,
+          "mean_seed_cls_s": 770.4,
+          "mean_seed_total_s": 1537.3,
+          "mean_seed_total_min": 25.62,
+          "std_seed_total_s": 54.8,
+          "classic_keep_share_pct": 50.12
+        },
+        "ours_nodiv": {
+          "official_name": "HP-Flat",
+          "platform": "raptor",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 726.2,
+          "mean_seed_cls_s": 738.3,
+          "mean_seed_total_s": 1464.6,
+          "mean_seed_total_min": 24.41,
+          "std_seed_total_s": 60.7,
+          "classic_keep_share_pct": 50.42
+        },
+        "ours_v3_sv": {
+          "official_name": "HandoverProbe",
+          "platform": "raptor",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 755.5,
+          "mean_seed_cls_s": 764.9,
+          "mean_seed_total_s": 1520.4,
+          "mean_seed_total_min": 25.34,
+          "std_seed_total_s": 15.8,
+          "classic_keep_share_pct": 50.31
+        },
+        "ours_v3_plus": {
+          "official_name": "HP-CliffLock",
+          "platform": "raptor",
+          "budget": 16,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 724.9,
+          "mean_seed_cls_s": 736.9,
+          "mean_seed_total_s": 1461.8,
+          "mean_seed_total_min": 24.36,
+          "std_seed_total_s": 17.4,
+          "classic_keep_share_pct": 50.42
+        }
+      },
+      "cross_arm_total_wall_spread_pct": 5.03
+    },
+    "raptor_N32_always_paired": {
+      "arms": {
+        "random": {
+          "official_name": "Random",
+          "platform": "raptor",
+          "budget": 32,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 1499.6,
+          "mean_seed_cls_s": 1500.7,
+          "mean_seed_total_s": 3000.4,
+          "mean_seed_total_min": 50.01,
+          "std_seed_total_s": 48.0,
+          "classic_keep_share_pct": 50.02
+        },
+        "tilt": {
+          "official_name": "Tilt",
+          "platform": "raptor",
+          "budget": 32,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 1482.5,
+          "mean_seed_cls_s": 1517.0,
+          "mean_seed_total_s": 2999.6,
+          "mean_seed_total_min": 49.99,
+          "std_seed_total_s": 80.2,
+          "classic_keep_share_pct": 50.58
+        },
+        "margin": {
+          "official_name": "Margin",
+          "platform": "raptor",
+          "budget": 32,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 1495.2,
+          "mean_seed_cls_s": 1520.0,
+          "mean_seed_total_s": 3015.2,
+          "mean_seed_total_min": 50.25,
+          "std_seed_total_s": 76.3,
+          "classic_keep_share_pct": 50.42
+        },
+        "ours_nodiv": {
+          "official_name": "HP-Flat",
+          "platform": "raptor",
+          "budget": 32,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 1452.4,
+          "mean_seed_cls_s": 1475.5,
+          "mean_seed_total_s": 2927.9,
+          "mean_seed_total_min": 48.8,
+          "std_seed_total_s": 101.5,
+          "classic_keep_share_pct": 50.4
+        },
+        "ours_v3_sv": {
+          "official_name": "HandoverProbe",
+          "platform": "raptor",
+          "budget": 32,
+          "paired_seeds_count": 5,
+          "paired_seeds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "mean_seed_nn_s": 1479.7,
+          "mean_seed_cls_s": 1501.7,
+          "mean_seed_total_s": 2981.5,
+          "mean_seed_total_min": 49.69,
+          "std_seed_total_s": 51.4,
+          "classic_keep_share_pct": 50.37
+        }
+      },
+      "cross_arm_total_wall_spread_pct": 2.92
+    }
+  },
+  "classic_keep_caching_potential": {
+    "mc_nn_control": {
+      "within_single_seed_exact_merged_knot": {
+        "total_evals": 736,
+        "classic_cache_hits": 95,
+        "classic_runs_saved_pct": 12.91,
+        "classic_wall_saved_pct": 12.67,
+        "total_sitl_wall_saved_pct": 6.36,
+        "per_group_hit_rate_mean_pct": 12.91
+      },
+      "within_single_seed_exact_strict_family": {
+        "total_evals": 736,
+        "classic_cache_hits": 93,
+        "classic_runs_saved_pct": 12.64,
+        "classic_wall_saved_pct": 12.4,
+        "total_sitl_wall_saved_pct": 6.23,
+        "per_group_hit_rate_mean_pct": 12.64
+      },
+      "same_seed_cross_arm_exact_merged_knot": {
+        "total_evals": 736,
+        "classic_cache_hits": 178,
+        "classic_runs_saved_pct": 24.18,
+        "classic_wall_saved_pct": 23.78,
+        "total_sitl_wall_saved_pct": 11.94,
+        "per_group_hit_rate_mean_pct": 24.08
+      },
+      "global_pool_exact_merged_knot": {
+        "total_evals": 736,
+        "classic_cache_hits": 183,
+        "classic_runs_saved_pct": 24.86,
+        "classic_wall_saved_pct": 24.42,
+        "total_sitl_wall_saved_pct": 12.26,
+        "per_group_hit_rate_mean_pct": 24.86
+      },
+      "within_single_seed_quantized_5pct": {
+        "total_evals": 736,
+        "classic_cache_hits": 109,
+        "classic_runs_saved_pct": 14.81,
+        "classic_wall_saved_pct": 14.49,
+        "total_sitl_wall_saved_pct": 7.28,
+        "per_group_hit_rate_mean_pct": 14.81
+      },
+      "global_pool_quantized_5pct": {
+        "total_evals": 736,
+        "classic_cache_hits": 203,
+        "classic_runs_saved_pct": 27.58,
+        "classic_wall_saved_pct": 27.06,
+        "total_sitl_wall_saved_pct": 13.59,
+        "per_group_hit_rate_mean_pct": 27.58
+      },
+      "confirm_on_failure_only_no_delta_rho_guidance": {
+        "total_evals": 736,
+        "candidate_failures_requiring_classic": 199,
+        "classic_runs_saved_pct": 72.96,
+        "classic_wall_saved_pct": 72.12,
+        "total_sitl_wall_saved_pct": 36.21,
+        "note": "Upper bound for methods not needing Delta_rho_twin on non-failing runs (e.g., Random/Tilt/SaFUZZ); HandoverProbe uses Delta_rho_twin on every iteration."
+      }
+    },
+    "raptor": {
+      "within_single_seed_exact_merged_knot": {
+        "total_evals": 880,
+        "classic_cache_hits": 154,
+        "classic_runs_saved_pct": 17.5,
+        "classic_wall_saved_pct": 17.54,
+        "total_sitl_wall_saved_pct": 8.83,
+        "per_group_hit_rate_mean_pct": 17.71
+      },
+      "within_single_seed_exact_strict_family": {
+        "total_evals": 880,
+        "classic_cache_hits": 151,
+        "classic_runs_saved_pct": 17.16,
+        "classic_wall_saved_pct": 17.2,
+        "total_sitl_wall_saved_pct": 8.66,
+        "per_group_hit_rate_mean_pct": 17.29
+      },
+      "same_seed_cross_arm_exact_merged_knot": {
+        "total_evals": 880,
+        "classic_cache_hits": 225,
+        "classic_runs_saved_pct": 25.57,
+        "classic_wall_saved_pct": 25.7,
+        "total_sitl_wall_saved_pct": 12.94,
+        "per_group_hit_rate_mean_pct": 25.57
+      },
+      "global_pool_exact_merged_knot": {
+        "total_evals": 880,
+        "classic_cache_hits": 226,
+        "classic_runs_saved_pct": 25.68,
+        "classic_wall_saved_pct": 25.82,
+        "total_sitl_wall_saved_pct": 13.0,
+        "per_group_hit_rate_mean_pct": 25.68
+      },
+      "within_single_seed_quantized_5pct": {
+        "total_evals": 880,
+        "classic_cache_hits": 202,
+        "classic_runs_saved_pct": 22.95,
+        "classic_wall_saved_pct": 22.98,
+        "total_sitl_wall_saved_pct": 11.57,
+        "per_group_hit_rate_mean_pct": 23.54
+      },
+      "global_pool_quantized_5pct": {
+        "total_evals": 880,
+        "classic_cache_hits": 297,
+        "classic_runs_saved_pct": 33.75,
+        "classic_wall_saved_pct": 33.92,
+        "total_sitl_wall_saved_pct": 17.08,
+        "per_group_hit_rate_mean_pct": 33.75
+      },
+      "confirm_on_failure_only_no_delta_rho_guidance": {
+        "total_evals": 880,
+        "candidate_failures_requiring_classic": 96,
+        "classic_runs_saved_pct": 89.09,
+        "classic_wall_saved_pct": 89.2,
+        "total_sitl_wall_saved_pct": 44.92,
+        "note": "Upper bound for methods not needing Delta_rho_twin on non-failing runs (e.g., Random/Tilt/SaFUZZ); HandoverProbe uses Delta_rho_twin on every iteration."
+      }
+    }
+  },
+  "retro_mcnn_s1_s3_summary": [
+    {
+      "method": "random",
+      "seed": "s1",
+      "wall_s_nn": 639.5,
+      "wall_s_cls_on_fail": 0.0
+    },
+    {
+      "method": "random",
+      "seed": "s2",
+      "wall_s_nn": 647.8,
+      "wall_s_cls_on_fail": 0.0
+    },
+    {
+      "method": "random",
+      "seed": "s3",
+      "wall_s_nn": 655.4,
+      "wall_s_cls_on_fail": 43.9
+    },
+    {
+      "method": "tilt",
+      "seed": "s1",
+      "wall_s_nn": 677.5,
+      "wall_s_cls_on_fail": 0.0
+    },
+    {
+      "method": "tilt",
+      "seed": "s2",
+      "wall_s_nn": 649.5,
+      "wall_s_cls_on_fail": 523.4
+    },
+    {
+      "method": "tilt",
+      "seed": "s3",
+      "wall_s_nn": 671.9,
+      "wall_s_cls_on_fail": 0.0
+    },
+    {
+      "method": "ours_nodiv",
+      "seed": "s1",
+      "wall_s_nn": 720.2,
+      "wall_s_cls_on_fail": 130.9
+    },
+    {
+      "method": "ours_nodiv",
+      "seed": "s2",
+      "wall_s_nn": 682.1,
+      "wall_s_cls_on_fail": 263.1
+    },
+    {
+      "method": "ours_nodiv",
+      "seed": "s3",
+      "wall_s_nn": 722.3,
+      "wall_s_cls_on_fail": 45.0
+    }
+  ]
+}

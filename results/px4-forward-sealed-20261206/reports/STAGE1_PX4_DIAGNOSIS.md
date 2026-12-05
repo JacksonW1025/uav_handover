@@ -1,7 +1,7 @@
 # Stage 1 PX4 `x500` (2.0 kg) 探索与离线诊断报告
 
 > **阶段定位**：两阶段门控执行 **Stage 1（准备 + 探索 1 + 探索 2）** 离线诊断报告；**已暂停，待确认后启动 Stage 2 精简闭环实验**。
-> - **叙事与公式对齐**：已拉取 `flight-control-atlas` `origin/main` 最新提交 [`d89b87e0`](uav_lab/.local/forward-method-explore-20261204/flight-control-atlas)（`refactor(narrative): adopt forward-first 6-DoF twin oracle and cross-timescale B_u/H_x narrative`），严格遵循 `switching-story-new.ts`、`switching-oracle.ts`、`switching-method.ts`、`switching-research-paper.ts` 的零源码侵入黑盒口径、4D 充要输入空间（`IN-1..IN-4`，严守 `OUT-1..OUT-3`）与 6-DoF 双生差分三态 Oracle（`z_nom=4.0 m, e_z=0.80 m, h_min=0.35 m, e_xy=2.0 m, θ_max=45°, ω_z=200°/s, ω_xy=360°/s`）。
+> - **叙事与公式对齐**：已拉取 `flight-control-atlas` `origin/main` 最新提交 [`d89b87e0`](https://github.com/JacksonW1025/flight-control-atlas/commit/d89b87e0)（`refactor(narrative): adopt forward-first 6-DoF twin oracle and cross-timescale B_u/H_x narrative`），严格遵循 `switching-story-new.ts`、`switching-oracle.ts`、`switching-method.ts`、`switching-research-paper.ts` 的零源码侵入黑盒口径、4D 充要输入空间（`IN-1..IN-4`，严守 `OUT-1..OUT-3`）与 6-DoF 双生差分三态 Oracle（`z_nom=4.0 m, e_z=0.80 m, h_min=0.35 m, e_xy=2.0 m, θ_max=45°, ω_z=200°/s, ω_xy=360°/s`）。
 > - **数据规模与磁盘保护**：两栈冒烟（3 对，含原生默认 `MC_NN_THRST_COEF=1.2`）+ 探索 1 双栈各 24 对 = **48 对核心双生样本（96 次 SITL 闭环飞行）**；每对提取压缩 `.npz` 与 `.json` 后立即清理 `rootfs/` 与原始 `.ulg`，**全部新增磁盘占用仅 `16 MiB`（`0.016 GiB` ≪ 2 GiB 上限，根分区剩余 `24 GiB` 未受影响）**。
 
 ---

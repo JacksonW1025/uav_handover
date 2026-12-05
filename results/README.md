@@ -1,10 +1,29 @@
 # 跨平台神经-经典无人机交接测试与反事实归因论文成果总览（WF2027）
 
-本目录汇集了 **Crazyflie 2.1（1000 Hz 固件闭环 + 16 维 GRU）**、**PX4 官方 `mc_nn_control`（x500 Gazebo SITL）** 与 **PX4 `RAPTOR`（16 维 GRU, x500 Gazebo SITL）** 三套平台的全部轻量级论文实验数据、核心算法脚本、300 DPI 图谱与分析报告（累计 **~233,795+ 次**真实闭环仿真：Crazyflie ~230k + PX4 Phase 1–7 累计 **3,795 SITL**，零 `.ulg` 大日志与二进制冗余）。
+本目录汇集了 **Crazyflie 2.1（27 g, 1000 Hz 未修改原版固件闭环）**、**PX4 官方 `mc_nn_control`（2.0 kg `x500` Gazebo SITL）** 与 **PX4 `RAPTOR`（2.0 kg `x500` 16 维 GRU Gazebo SITL）** 三套平台的全部轻量级论文实验数据、核心算法脚本、300 DPI 图谱与分析报告（含 **2026-12-06 最终封库正向黑盒方法 `Ours_HxNC` / `SingleObj_HxNC` 双平台全量成果**及历史 v3/Phase 7 归档，零 `.ulg` / `.npz` 大文件冗余）。
 
 ---
 
-## 1. 三平台目录索引（按论文结构直达）
+## 0. 最终封库主方法成果（2026-12-06 · 零先验正向黑盒 `Ours_HxNC` / `SingleObj_HxNC`）
+
+> **封版方法锁定**：仅依赖未修改原版飞控外部 6-DoF 状态轨迹 $(x_N(t), x_C(t))$，采用 `LHS 10–15%` 空间填充冷启动 + 同前缀 6-DoF 双生差分三态 Oracle（$\varepsilon = 0.05$）+ 零超参时空双正交反馈 $Q(c) = 0.5\,\text{rank}(H_{\text{mod}}) + 0.5\,\text{rank}_K(e_{\text{late}})$ + `lin025` / `fail_policy = keep` + 4 物理块裕度自适应高斯（65%）与严格不退化零阶动量（35%）。原始电机 $B_u$ 配平混淆与 16 格覆盖地图 `ICov2` 对比同步完整留档为 RQ3 设计空间消融证据。
+
+| 封库实验包 | 规模与协议 | 核心封库报告 | 核心汇总 JSON | 冻结代码与全量数据 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Crazyflie 2.1 六栈封库终验（Exp 0–12）** | 6 个未修改官方栈 × 30 配对种子 × 80 预算 × 9 臂（Exp 12 = **129,600 次双生仿真**，含 `SA-TaLiRo` 双变体与统一 `Mech`） | [FINAL_CF_SEALED_REPORT.md](crazyflie-forward-sealed-20261206/FINAL_CF_SEALED_REPORT.md) | [exp12_final_cf_sealed.json](crazyflie-forward-sealed-20261206/data/exp12_final_cf_sealed.json) | [README.md](crazyflie-forward-sealed-20261206/README.md) · [scripts/](crazyflie-forward-sealed-20261206/scripts/) · [data/](crazyflie-forward-sealed-20261206/data/) |
+| **PX4 `x500` 双栈封库终验（`mc_nn_control` + `mc_raptor`）** | 5 配对种子 × 7 臂（`mc_nn_control` `N=24`、`mc_raptor` `N=30`），零偏移 `26.5 s + UXRCE_DDS_SYNCT=0`（`0/1,506` 偏差），含 `SA-TaLiRo`、统一 `Mech` 与 Stage 1–Paper 全阶段复盘 | [FINAL_PX4_SEALED_REPORT.md](px4-forward-sealed-20261206/FINAL_PX4_SEALED_REPORT.md) | [final_sealed_analysis.json](px4-forward-sealed-20261206/final_sealed_analysis.json) | [README.md](px4-forward-sealed-20261206/README.md) · [scripts/](px4-forward-sealed-20261206/scripts/) · [analysis/](px4-forward-sealed-20261206/analysis/) · [campaigns/](px4-forward-sealed-20261206/campaigns/) · [reports/](px4-forward-sealed-20261206/reports/) |
+
+### 封库主方法跨平台核心战绩（`Ours_HxNC` / `SingleObj_HxNC`）
+
+| 评测集 | Hit% | TTFF | Mean ± Std FAIL | Mech (去重机理) | DivSig | AUC_Fail | Valid% | 关键显著性对照 |
+| :--- |---:|---:|---:|---:|---:|---:|---:|:---|
+| **Crazyflie 2.1（6 栈均值，`N=30 × B=80`）** | **`98.9%`** | `13.0` | **`37.08 ± 10.37`** | **`3.68`** | **`10.26`** | **`15.74`** | `87.3%` | **5.05× Random / 2.03× SA-TaLiRo(NoTwin) / +51.8% SA-TaLiRo(Twin)**（全 6 栈 $p<0.001$）；`Mech` **6/6 胜 `SingleObj_Hx`**；胜 `ICov2_HxNC` & `HardMin-STL` |
+| **PX4 `mc_nn_control`（5 种子 × `N=24`）** | **`100%`** | **`2.2`** | **`21.00 ± 1.67`** | `2.80 / 5` | **`2.40 / 4`** | **`238.8`** | **`100.0%`** | 对 `Random` & `HardMin-STL` 均达 **$A_{12}=1.00, p=0.0079$**；优于 `SA-TaLiRo`（21.0 vs 18.8，方差缩近 3×，TTFF 2.2 vs 3.6，零 FP） |
+| **PX4 `mc_raptor`（5 种子 × `N=30`）** | **`100%`** | `11.6` | **`9.40 ± 5.31`** | **`2.20 / 4`** | `1.80 / 3` | **`105.4`** | **`100.0%`** | **4.70× Random**（$p=0.0159$）；**`Mech` 5.5× HardMin**（$p=0.0476$）；全面击败 `ICov2_HxNC`（100% vs 80% Hit）；`Mech / Div / TTFF` 胜过 `SA-TaLiRo` |
+
+---
+
+## 1. 历史阶段目录索引（v3 / Phase 7 归档，原样冻结保留）
 
 | 平台与实验包 | 定位 | 核心报告 | 核心聚合 JSON | 代码与图谱 |
 | :--- | :--- | :--- | :--- | :--- |
